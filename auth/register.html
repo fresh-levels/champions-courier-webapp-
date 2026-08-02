@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<title>Create Account — Champions Courier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/auth.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="auth-body">
+<div class="auth-topbar"><a href="../index.html" class="logo"><span class="logo-mark" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;"><img src="../assets/img/logo-mark.png" alt="Champions Courier" style="width:100%;height:100%;object-fit:contain;"></span>Champions Courier</a></div>
+<div class="auth-wrap">
+  <div class="auth-split">
+    <div class="auth-card">
+      <h1>Create your account</h1>
+      <p class="sub">Book deliveries, or apply as a driver, in under a minute.</p>
+      <div class="field" style="margin-bottom:14px;">
+        <label>I want to</label>
+        <div class="role-pick">
+          <div class="role-opt active" data-role="customer"><i data-lucide="user"></i><div style="font-size:13px;font-weight:600;">Send parcels</div></div>
+          <div class="role-opt" data-role="driver"><i data-lucide="truck"></i><div style="font-size:13px;font-weight:600;">Drive &amp; deliver</div></div>
+        </div>
+      </div>
+      <form id="reg-form" data-validate novalidate>
+        <div class="field"><label for="r-name">Full name</label><input class="input" id="r-name" required><span class="error"><i data-lucide="alert-circle"></i>Enter your full name</span></div>
+        <div class="field"><label for="r-email">Email</label><input class="input" type="email" id="r-email" required><span class="error"><i data-lucide="alert-circle"></i>Enter a valid email</span></div>
+        <div class="field"><label for="r-phone">Phone number</label><input class="input" id="r-phone" placeholder="07XX XXX XXX" required><span class="error"><i data-lucide="alert-circle"></i>Enter your phone number</span></div>
+        <div class="field"><label for="r-pass">Password</label>
+          <div class="input-group"><i data-lucide="lock"></i><input class="input" type="password" id="r-pass" required minlength="8" data-minlength="8"><button type="button" class="toggle-visibility"><i data-lucide="eye"></i></button></div>
+          <div class="strength-bar"><span></span><span></span><span></span><span></span></div>
+          <span class="error"><i data-lucide="alert-circle"></i>Use at least 8 characters</span>
+        </div>
+        <label class="checkbox-row" style="margin-bottom:18px;"><input type="checkbox" required> I agree to the <a href="../terms.html" style="text-decoration:underline;margin-left:4px;">Terms</a>&nbsp;&amp;&nbsp;<a href="../privacy.html" style="text-decoration:underline;">Privacy Policy</a></label>
+        <button class="btn btn-primary btn-block btn-lg" type="submit">Create account</button>
+      </form>
+      <p class="auth-foot">Already have an account? <a href="login.html">Log in</a></p>
+    </div>
+    <div class="auth-illustration">
+      <div style="background:#fff; border-radius:16px; padding:16px 20px; display:inline-block; margin-bottom:22px;"><img src="../assets/img/logo-full.png" alt="Champions Courier" style="width:150px; display:block;"></div>
+      <h2>Join Nandi County's courier network.</h2>
+      <p>Whether you're sending your first parcel or joining as a driver, we get you set up fast.</p>
+      <div class="stat"><div><b>42</b><span>Active drivers</span></div><div><b>8</b><span>Towns covered</span></div></div>
+    </div>
+  </div>
+</div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>
+  let role = 'customer';
+  document.querySelectorAll('.role-opt').forEach(el=> el.addEventListener('click', ()=>{ document.querySelectorAll('.role-opt').forEach(o=>o.classList.remove('active')); el.classList.add('active'); role = el.dataset.role; }));
+  const passInput = document.getElementById('r-pass');
+  passInput.addEventListener('input', ()=>{
+    const v = passInput.value; let score = 0;
+    if(v.length>=8) score++; if(/[A-Z]/.test(v)) score++; if(/[0-9]/.test(v)) score++; if(/[^A-Za-z0-9]/.test(v)) score++;
+    const bars = document.querySelectorAll('.strength-bar span');
+    const colors = ['var(--danger)','var(--amber)','var(--orange)','var(--emerald)'];
+    bars.forEach((b,i)=>{ b.style.background = i < score ? colors[score-1] : 'var(--line)'; });
+  });
+  document.getElementById('reg-form').addEventListener('cc:submitted', function(){
+    CC.setSession({role, name:document.getElementById('r-name').value || (role==='driver'?'New Driver':'New Customer'), email:document.getElementById('r-email').value});
+    CCApp.toast('Account created — check your email to verify', 'success');
+    setTimeout(()=>{ window.location.href = 'verify-email.html'; }, 700);
+  });
+</script>
+</body>
+</html>

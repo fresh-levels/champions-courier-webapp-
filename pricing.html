@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<title>Pricing — Champions Courier</title>
+<meta name="description" content="Transparent delivery pricing across Nandi County, Eldoret and Kisumu — standard, express and same-day options.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/public.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<div id="nav-slot"></div>
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Pricing</span>
+      <h1>Simple, transparent pricing.</h1>
+      <p>Every quote is calculated from distance, weight, vehicle and speed — shown to you before you pay, every time.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap grid-3">
+      <div class="pricing-card">
+        <h3>Standard</h3>
+        <div class="price">KES 250<span>+ / delivery</span></div>
+        <p class="text-soft" style="font-size:13.5px;">Next-day delivery within town, or 1–2 days across towns.</p>
+        <ul>
+          <li><i data-lucide="check"></i> Motorbike or tuk-tuk</li>
+          <li><i data-lucide="check"></i> Live tracking</li>
+          <li><i data-lucide="check"></i> Proof of delivery</li>
+          <li><i data-lucide="check"></i> Up to 3kg included</li>
+        </ul>
+        <a href="book.html?speed=standard" class="btn btn-outline btn-block">Book standard</a>
+      </div>
+      <div class="pricing-card highlight">
+        <span class="tag">MOST POPULAR</span>
+        <h3>Express</h3>
+        <div class="price">KES 350<span>+ / delivery</span></div>
+        <p class="text-soft" style="font-size:13.5px;">Priority pickup, same-day in most coverage towns.</p>
+        <ul>
+          <li><i data-lucide="check"></i> Priority driver assignment</li>
+          <li><i data-lucide="check"></i> Live tracking + ETA</li>
+          <li><i data-lucide="check"></i> Proof of delivery</li>
+          <li><i data-lucide="check"></i> Up to 5kg included</li>
+        </ul>
+        <a href="book.html?speed=express" class="btn btn-primary btn-block">Book express</a>
+      </div>
+      <div class="pricing-card">
+        <h3>Same-day</h3>
+        <div class="price">KES 450<span>+ / delivery</span></div>
+        <p class="text-soft" style="font-size:13.5px;">Fastest option — booked and delivered within hours.</p>
+        <ul>
+          <li><i data-lucide="check"></i> Fastest driver match</li>
+          <li><i data-lucide="check"></i> Real-time route preview</li>
+          <li><i data-lucide="check"></i> Proof of delivery</li>
+          <li><i data-lucide="check"></i> Van available for bulk</li>
+        </ul>
+        <a href="book.html?speed=sameday" class="btn btn-outline btn-block">Book same-day</a>
+      </div>
+    </div>
+  </section>
+  <section class="section section-alt">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">How pricing works</span><h2>Base fare + distance + weight + vehicle</h2></div>
+      <div class="grid-4">
+        <div class="feature-card"><h3>Base fare</h3><p class="text-soft">KES 150 covers pickup and hub handling.</p></div>
+        <div class="feature-card"><h3>Distance</h3><p class="text-soft">KES 22 per km between pickup and drop-off.</p></div>
+        <div class="feature-card"><h3>Weight</h3><p class="text-soft">First 3kg included, then KES 15 per extra kg.</p></div>
+        <div class="feature-card"><h3>Vehicle &amp; speed</h3><p class="text-soft">Vans and same-day delivery carry a small multiplier.</p></div>
+      </div>
+      <div style="margin-top:28px;"><a href="book.html" class="btn btn-dark">Get an instant quote <i data-lucide="arrow-right"></i></a></div>
+    </div>
+  </section>
+</main>
+<div id="footer-slot"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/app.js"></script>
+<script>CCLayout.mountPublic({base:'.'});</script>
+</body>
+</html>

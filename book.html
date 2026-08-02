@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<title>Book a Delivery — Champions Courier</title>
+<meta name="description" content="Book a parcel or business delivery with Champions Courier across Nandi County, Kapsabet, Eldoret and Kisumu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/public.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  .book-shell{padding:130px 0 80px;}
+  .book-grid{display:grid; grid-template-columns:1.3fr .9fr; gap:28px; align-items:start;}
+  .steps-bar{display:flex; gap:8px; margin-bottom:24px;}
+  .steps-bar .s{flex:1; height:5px; border-radius:999px; background:var(--line);}
+  .steps-bar .s.done{background:var(--orange);}
+  .step-panel{display:none;}
+  .step-panel.active{display:block;}
+  .row-2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .speed-pick{display:grid; grid-template-columns:repeat(3,1fr); gap:12px;}
+  .speed-opt{border:1.5px solid var(--line); border-radius:14px; padding:16px; cursor:pointer; text-align:center; transition:border-color .2s ease, background .2s ease;}
+  .speed-opt.active{border-color:var(--orange); background:var(--orange-light);}
+  .speed-opt h4{font-size:14.5px; margin-bottom:4px;}
+  .speed-opt span{font-size:12px; color:var(--ink-faint);}
+  .vehicle-pick{display:grid; grid-template-columns:repeat(2,1fr); gap:12px;}
+  .quote-card{position:sticky; top:110px;}
+  .quote-line{display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--line-soft); font-size:14px;}
+  .quote-total{display:flex; justify-content:space-between; padding-top:14px; font-family:var(--display); font-weight:700; font-size:22px;}
+  .confirm-screen{text-align:center; padding:40px 0;}
+  .confirm-screen .ic{width:70px; height:70px; border-radius:50%; background:var(--emerald-light); color:var(--emerald); display:flex; align-items:center; justify-content:center; margin:0 auto 20px;}
+  .confirm-screen .ic svg{width:34px; height:34px;}
+  @media(max-width:900px){ .book-grid{grid-template-columns:1fr;} .row-2, .speed-pick, .vehicle-pick{grid-template-columns:1fr 1fr;} .quote-card{position:static;} }
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<div id="nav-slot"></div>
+<main id="main">
+<section class="book-shell">
+  <div class="wrap book-grid">
+    <div class="card card-pad">
+      <div class="breadcrumbs"><a href="index.html">Home</a><i data-lucide="chevron-right"></i><span>Book a delivery</span></div>
+      <h1 style="font-size:24px; margin-bottom:6px;">Book a delivery</h1>
+      <p class="text-faint" style="margin-bottom:20px;">Step <span id="step-current">1</span> of 4</p>
+      <div class="steps-bar">
+        <div class="s done" data-step-dot="1"></div><div class="s" data-step-dot="2"></div><div class="s" data-step-dot="3"></div><div class="s" data-step-dot="4"></div>
+      </div>
+
+      <form id="booking-form" novalidate>
+        <!-- STEP 1: Service -->
+        <div class="step-panel active" data-step="1">
+          <h3 style="margin-bottom:14px;">Choose delivery speed</h3>
+          <div class="speed-pick" id="speed-pick">
+            <div class="speed-opt" data-speed="standard"><h4>Standard</h4><span>1–2 days</span></div>
+            <div class="speed-opt active" data-speed="express"><h4>Express</h4><span>Same-day priority</span></div>
+            <div class="speed-opt" data-speed="sameday"><h4>Same-day</h4><span>Within hours</span></div>
+          </div>
+          <h3 style="margin:22px 0 14px;">Choose a vehicle</h3>
+          <div class="vehicle-pick" id="vehicle-pick">
+            <div class="speed-opt active" data-vehicle="motorbike"><h4>Motorbike</h4><span>Up to 15kg</span></div>
+            <div class="speed-opt" data-vehicle="tuktuk"><h4>Tuk-tuk</h4><span>Up to 40kg</span></div>
+            <div class="speed-opt" data-vehicle="van"><h4>Van</h4><span>Up to 300kg</span></div>
+            <div class="speed-opt" data-vehicle="truck"><h4>Truck</h4><span>Bulk cargo</span></div>
+          </div>
+        </div>
+
+        <!-- STEP 2: Pickup / Dropoff -->
+        <div class="step-panel" data-step="2">
+          <h3 style="margin-bottom:14px;">Pickup &amp; drop-off</h3>
+          <div class="row-2">
+            <div class="field"><label for="pickup">Pickup town</label>
+              <select class="input" id="pickup" required></select></div>
+            <div class="field"><label for="dropoff">Drop-off town</label>
+              <select class="input" id="dropoff" required></select></div>
+          </div>
+          <div class="field"><label for="pickup-addr">Pickup address / landmark</label><input class="input" id="pickup-addr" placeholder="e.g. Kapsabet Bus Park, near NCPB" required><span class="error"><i data-lucide="alert-circle"></i>Enter a pickup address</span></div>
+          <div class="field"><label for="dropoff-addr">Drop-off address / landmark</label><input class="input" id="dropoff-addr" placeholder="e.g. Eldoret Town, Oginga Odinga St" required><span class="error"><i data-lucide="alert-circle"></i>Enter a drop-off address</span></div>
+          <div class="row-2">
+            <div class="field"><label for="sched-date">Pickup date</label><input class="input" type="date" id="sched-date" required></div>
+            <div class="field"><label for="sched-time">Pickup time</label><input class="input" type="time" id="sched-time" required></div>
+          </div>
+        </div>
+
+        <!-- STEP 3: Package -->
+        <div class="step-panel" data-step="3">
+          <h3 style="margin-bottom:14px;">Package details</h3>
+          <div class="row-2">
+            <div class="field"><label for="pkg-type">Package type</label>
+              <select class="input" id="pkg-type" required>
+                <option>Documents</option><option>Parcel</option><option>Electronics</option>
+                <option>Produce / Farm goods</option><option>Clothing</option><option>Other</option>
+              </select></div>
+            <div class="field"><label for="pkg-weight">Estimated weight (kg)</label><input class="input" type="number" min="0.1" step="0.1" id="pkg-weight" value="2" required></div>
+          </div>
+          <div class="field"><label for="pkg-notes">Delivery notes (optional)</label><textarea class="input" id="pkg-notes" placeholder="e.g. Fragile, call before arrival"></textarea></div>
+          <div class="row-2">
+            <div class="field"><label for="recipient-name">Recipient name</label><input class="input" id="recipient-name" required></div>
+            <div class="field"><label for="recipient-phone">Recipient phone</label><input class="input" id="recipient-phone" placeholder="07XX XXX XXX" required></div>
+          </div>
+        </div>
+
+        <!-- STEP 4: Payment -->
+        <div class="step-panel" data-step="4">
+          <h3 style="margin-bottom:14px;">Payment method</h3>
+          <div class="field">
+            <label class="checkbox-row" style="margin-bottom:12px;"><input type="radio" name="pay" checked> Pay from wallet — balance KES 2,450</label>
+            <label class="checkbox-row" style="margin-bottom:12px;"><input type="radio" name="pay"> Card ending 4471</label>
+            <label class="checkbox-row"><input type="radio" name="pay"> Cash on delivery</label>
+          </div>
+          <label class="checkbox-row"><input type="checkbox" id="agree-terms" required> I agree to the <a href="terms.html" style="text-decoration:underline;">Terms of Service</a></label>
+        </div>
+
+        <div class="flex justify-between" style="margin-top:28px;">
+          <button type="button" class="btn btn-outline" id="back-btn" style="visibility:hidden;">Back</button>
+          <button type="button" class="btn btn-primary btn-lg" id="next-btn">Continue <i data-lucide="arrow-right"></i></button>
+        </div>
+      </form>
+
+      <div class="confirm-screen hidden" id="confirm-screen">
+        <div class="ic"><i data-lucide="check"></i></div>
+        <h2>Booking confirmed!</h2>
+        <p class="text-faint" style="margin:8px 0 4px;">Your tracking code</p>
+        <p class="mono" style="font-size:22px; font-weight:700; margin-bottom:20px;" id="confirm-code">CC-0000000</p>
+        <div class="flex" style="justify-content:center; gap:12px; flex-wrap:wrap;">
+          <a href="track.html" class="btn btn-primary" id="track-link">Track this delivery</a>
+          <a href="index.html" class="btn btn-outline">Back to home</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-pad quote-card">
+      <h3 style="margin-bottom:16px;">Your quote</h3>
+      <div class="quote-line"><span>Route</span><span id="q-route">Select towns</span></div>
+      <div class="quote-line"><span>Distance</span><span id="q-distance">—</span></div>
+      <div class="quote-line"><span>Speed</span><span id="q-speed">Express</span></div>
+      <div class="quote-line"><span>Vehicle</span><span id="q-vehicle">Motorbike</span></div>
+      <div class="quote-line"><span>Weight</span><span id="q-weight">2.0 kg</span></div>
+      <div class="quote-total"><span>Total</span><span id="q-total">KES 350</span></div>
+      <p class="text-faint" style="font-size:12.5px; margin-top:10px;">Final price may vary slightly based on exact pickup address.</p>
+    </div>
+  </div>
+</section>
+</main>
+<div id="footer-slot"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  CCLayout.mountPublic({base:'.'});
+
+  const state = { step:1, speed:'express', vehicle:'motorbike', pickup:CC.TOWNS[0], dropoff:CC.TOWNS[2] };
+  const params = new URLSearchParams(location.search);
+  if(params.get('speed') && CC.SPEED_MULTIPLIER[params.get('speed')]) state.speed = params.get('speed');
+
+  const pickupSel = document.getElementById('pickup');
+  const dropoffSel = document.getElementById('dropoff');
+  CC.TOWNS.forEach(t=>{ pickupSel.innerHTML += '<option '+(t===state.pickup?'selected':'')+'>'+t+'</option>'; dropoffSel.innerHTML += '<option '+(t===state.dropoff?'selected':'')+'>'+t+'</option>'; });
+
+  document.querySelectorAll('#speed-pick .speed-opt').forEach(el=>{
+    if(el.dataset.speed === state.speed){ document.querySelectorAll('#speed-pick .speed-opt').forEach(o=>o.classList.remove('active')); el.classList.add('active'); }
+    el.addEventListener('click', ()=>{ document.querySelectorAll('#speed-pick .speed-opt').forEach(o=>o.classList.remove('active')); el.classList.add('active'); state.speed = el.dataset.speed; updateQuote(); });
+  });
+  document.querySelectorAll('#vehicle-pick .speed-opt').forEach(el=>{
+    el.addEventListener('click', ()=>{ document.querySelectorAll('#vehicle-pick .speed-opt').forEach(o=>o.classList.remove('active')); el.classList.add('active'); state.vehicle = el.dataset.vehicle; updateQuote(); });
+  });
+  pickupSel.addEventListener('change', updateQuote);
+  dropoffSel.addEventListener('change', updateQuote);
+  document.getElementById('pkg-weight').addEventListener('input', updateQuote);
+
+  function updateQuote(){
+    const pickup = pickupSel.value, dropoff = dropoffSel.value;
+    const weight = parseFloat(document.getElementById('pkg-weight').value) || 1;
+    const distance = CC.distanceBetween(pickup, dropoff);
+    const total = CC.quote({distanceKm:distance, speed:state.speed, vehicle:state.vehicle, weightKg:weight});
+    document.getElementById('q-route').textContent = pickup + ' → ' + dropoff;
+    document.getElementById('q-distance').textContent = distance + ' km';
+    document.getElementById('q-speed').textContent = state.speed.charAt(0).toUpperCase()+state.speed.slice(1);
+    document.getElementById('q-vehicle').textContent = state.vehicle.charAt(0).toUpperCase()+state.vehicle.slice(1);
+    document.getElementById('q-weight').textContent = weight.toFixed(1) + ' kg';
+    document.getElementById('q-total').textContent = 'KES ' + total.toLocaleString();
+  }
+  updateQuote();
+
+  const totalSteps = 4;
+  function showStep(n){
+    document.querySelectorAll('.step-panel').forEach(p=> p.classList.toggle('active', +p.dataset.step === n));
+    document.querySelectorAll('[data-step-dot]').forEach(d=> d.classList.toggle('done', +d.dataset.stepDot <= n));
+    document.getElementById('step-current').textContent = n;
+    document.getElementById('back-btn').style.visibility = n===1 ? 'hidden' : 'visible';
+    document.getElementById('next-btn').innerHTML = n===totalSteps ? 'Confirm booking <i data-lucide="check"></i>' : 'Continue <i data-lucide="arrow-right"></i>';
+    if(window.lucide) lucide.createIcons();
+  }
+  document.getElementById('next-btn').addEventListener('click', ()=>{
+    const panel = document.querySelector('.step-panel[data-step="'+state.step+'"]');
+    const required = panel.querySelectorAll('[required]');
+    let valid = true;
+    required.forEach(inp=>{
+      const ok = inp.type==='checkbox' ? inp.checked : inp.value.trim().length>0;
+      if(!ok){ valid = false; }
+      const field = inp.closest('.field');
+      if(field) field.classList.toggle('has-error', !ok);
+    });
+    if(!valid){ CCApp.toast('Please complete the required fields', 'error'); return; }
+    if(state.step < totalSteps){ state.step++; showStep(state.step); }
+    else{ submitBooking(); }
+  });
+  document.getElementById('back-btn').addEventListener('click', ()=>{ if(state.step>1){ state.step--; showStep(state.step); } });
+
+  function submitBooking(){
+    const code = CC.genTrackingCode();
+    const shipment = {
+      id: code, trackingCode: code, status:'booked',
+      pickup: pickupSel.value, dropoff: dropoffSel.value,
+      customerId:'CUS-2201', driverId:null,
+      packageType: document.getElementById('pkg-type').value,
+      weightKg: parseFloat(document.getElementById('pkg-weight').value)||1,
+      price: parseInt(document.getElementById('q-total').textContent.replace(/[^0-9]/g,''),10),
+      speed: state.speed, notes: document.getElementById('pkg-notes').value,
+      deadline: document.getElementById('sched-date').value + ' ' + document.getElementById('sched-time').value,
+      createdAt: new Date().toISOString()
+    };
+    shipment.events = CC.buildEvents(shipment);
+    CC.addShipment(shipment);
+    document.getElementById('booking-form').classList.add('hidden');
+    document.getElementById('confirm-screen').classList.remove('hidden');
+    document.getElementById('confirm-code').textContent = code;
+    document.getElementById('track-link').href = 'track.html?code=' + code;
+    document.querySelector('.steps-bar').classList.add('hidden');
+    document.querySelectorAll('[data-step-dot]').forEach(d=>d.classList.add('done'));
+    CCApp.toast('Booking confirmed — ' + code, 'success');
+  }
+</script>
+</body>
+</html>

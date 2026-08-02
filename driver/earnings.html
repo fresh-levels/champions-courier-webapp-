@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<title>Earnings — Champions Courier Driver</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>.bar-chart{display:flex; align-items:flex-end; gap:10px; height:140px; padding:10px 0;}
+.bar-chart .col{flex:1; display:flex; flex-direction:column; align-items:center; gap:6px;}
+.bar-chart .bar{width:100%; background:var(--royal); border-radius:6px 6px 0 0;}
+.bar-chart .lbl{font-size:11px; color:var(--ink-faint);}</style>
+</head>
+<body>
+<div id="sidebar-slot"></div>
+<div class="app-main">
+<div id="topbar-slot"></div>
+<main class="app-content">
+  <div class="page-head"><div><h1>Earnings</h1><p>Track your income and payouts.</p></div><button class="btn btn-outline"><i data-lucide="download"></i> Export statement</button></div>
+
+  <div class="stat-grid">
+    <div class="stat-card"><div class="lbl">Today</div><div class="val">KES 1,850</div></div>
+    <div class="stat-card"><div class="lbl">This week</div><div class="val">KES 8,450</div></div>
+    <div class="stat-card"><div class="lbl">This month</div><div class="val">KES 34,200</div></div>
+    <div class="stat-card"><div class="lbl">Pending payout</div><div class="val">KES 1,850</div></div>
+  </div>
+
+  <div class="card card-pad" style="margin-bottom:20px;">
+    <h3 style="font-size:16px;margin-bottom:6px;">This week</h3>
+    <div class="bar-chart">
+      <div class="col"><div class="bar" style="height:70%;"></div><div class="lbl">Mon</div></div>
+      <div class="col"><div class="bar" style="height:45%;"></div><div class="lbl">Tue</div></div>
+      <div class="col"><div class="bar" style="height:88%;"></div><div class="lbl">Wed</div></div>
+      <div class="col"><div class="bar" style="height:60%;"></div><div class="lbl">Thu</div></div>
+      <div class="col"><div class="bar" style="height:95%;"></div><div class="lbl">Fri</div></div>
+      <div class="col"><div class="bar" style="height:52%;background:var(--orange);"></div><div class="lbl">Sat</div></div>
+      <div class="col"><div class="bar" style="height:20%;background:var(--line);"></div><div class="lbl">Sun</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Date</th><th>Order</th><th>Route</th><th>Earnings</th><th>Status</th></tr></thead>
+        <tbody id="earn-body"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+</div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>
+  CCLayout.mountShell('driver','earnings');
+  const jobs = CC.allShipments().filter(j=>j.driverId==='DRV-101');
+  document.getElementById('earn-body').innerHTML = jobs.map(j=>
+    '<tr><td>'+new Date(j.createdAt).toLocaleDateString()+'</td><td class="mono">'+j.trackingCode+'</td><td>'+j.pickup+' → '+j.dropoff+'</td><td>KES '+Math.round(j.price*0.7)+'</td><td><span class="badge '+(j.status==='delivered'?'badge-emerald':'badge-orange')+'">'+(j.status==='delivered'?'Paid':'Pending')+'</span></td></tr>'
+  ).join('');
+</script>
+</body>
+</html>

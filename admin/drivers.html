@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<title>Drivers — Champions Courier Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+<div id="sidebar-slot"></div>
+<div class="app-main">
+<div id="topbar-slot"></div>
+<main class="app-content">
+  <div class="page-head"><div><h1>Drivers</h1><p>Manage fleet, licenses and availability.</p></div><button class="btn btn-primary" data-open-modal="#add-driver"><i data-lucide="plus"></i> Add driver</button></div>
+  <div class="card">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Driver</th><th>Vehicle</th><th>Plate</th><th>License</th><th>Rating</th><th>Status</th></tr></thead>
+        <tbody id="drv-body"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+</div>
+<div class="overlay"></div>
+<div class="modal" id="add-driver">
+  <div class="modal-head"><h3 style="font-size:16px;">Add driver</h3><button class="modal-close" data-close-modal><i data-lucide="x"></i></button></div>
+  <div class="modal-body"><form data-validate data-success="Driver invited" data-reset="true" novalidate>
+    <div class="field"><label>Full name</label><input class="input" required></div>
+    <div class="field"><label>Phone</label><input class="input" required></div>
+    <div class="field"><label>Base town</label><select class="input"><option>Kapsabet</option><option>Nandi Hills</option><option>Eldoret</option><option>Kisumu</option></select></div>
+    <div class="field"><label>Vehicle type</label><select class="input"><option>Motorbike</option><option>Tuk-tuk</option><option>Van</option><option>Truck</option></select></div>
+    <button class="btn btn-primary btn-block" type="submit">Send invite</button>
+  </form></div>
+</div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>
+  CCLayout.mountShell('admin','drivers');
+  const LIC = {valid:'badge-emerald', expiring:'badge-amber'};
+  document.querySelector('#drv-body').innerHTML = CC.DRIVERS.map(d=>
+    '<tr><td class="flex items-center gap-12"><span class="avatar">'+d.photo+'</span>'+d.name+'</td><td>'+d.vehicle+'</td><td class="mono">'+d.plate+'</td><td><span class="badge '+(LIC[d.licenseStatus]||'badge-neutral')+'">'+d.licenseStatus+'</span></td><td>★ '+d.rating+'</td><td><span class="badge '+(d.online?'badge-emerald':'badge-neutral')+'">'+(d.online?'Online':'Offline')+'</span></td></tr>'
+  ).join('');
+</script>
+</body>
+</html>

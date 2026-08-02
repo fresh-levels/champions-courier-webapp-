@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<title>Features — Champions Courier</title>
+<meta name="description" content="Everything Champions Courier gives you: live tracking, proof of delivery, wallet, business tools and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/public.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<div id="nav-slot"></div>
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Platform features</span>
+      <h1>Everything a modern courier needs.</h1>
+      <p>From instant quotes to proof of delivery, Champions Courier is built as a full logistics platform — not just a booking form.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap grid-3" id="feature-grid">
+      <div class="feature-card"><div class="ic"><i data-lucide="map-pin"></i></div><h3>Live GPS tracking</h3><p>Follow every shipment on a real-time timeline, from booking to doorstep.</p></div>
+      <div class="feature-card"><div class="ic"><i data-lucide="camera"></i></div><h3>Proof of delivery</h3><p>Photo capture, recipient signature, and GPS-stamped timestamp on every job.</p></div>
+      <div class="feature-card"><div class="ic"><i data-lucide="calculator"></i></div><h3>Instant pricing</h3><p>Transparent quotes based on distance, weight, vehicle and delivery speed.</p></div>
+      <div class="feature-card"><div class="ic"><i data-lucide="bell"></i></div><h3>Real-time notifications</h3><p>In-app, email and SMS-style alerts at every stage of the journey.</p></div>
+      <div class="feature-card"><div class="ic"><i data-lucide="wallet"></i></div><h3>Wallet &amp; payments</h3><p>Pay by wallet balance, card or cash on delivery, with full invoice history.</p></div>
+      <div class="feature-card"><div class="ic"><i data-lucide="truck"></i></div><h3>Driver portal</h3><p>A dedicated app for drivers with jobs, navigation, earnings, and delivery proof.</p></div>
+      <div class="feature-card"><div class="ic"><i data-lucide="bar-chart-3"></i></div><h3>Business dashboard</h3><p>Bulk bookings, recurring pickups, and delivery analytics for teams.</p></div>
+      <div class="feature-card"><div class="ic"><i data-lucide="shield-check"></i></div><h3>Verified drivers</h3><p>Every rider is licensed, background-checked and rated after each job.</p></div>
+      <div class="feature-card"><div class="ic"><i data-lucide="life-buoy"></i></div><h3>24/7 support</h3><p>A dedicated support desk for tracking issues, disputes and refunds.</p></div>
+    </div>
+  </section>
+  <section class="section section-alt">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Driver tools</span><h2>Built for the road, not a desk.</h2></div>
+      <div class="grid-2">
+        <div>
+          <div class="step-row"><div class="step-num">1</div><div><h3>Today's jobs</h3><p>Each job card shows pickup, dropoff, package details, distance, and estimated earnings.</p></div></div>
+          <div class="step-row"><div class="step-num">2</div><div><h3>Turn-by-turn navigation</h3><p>Open directly in Google Maps or Apple Maps, with an in-app route preview and live ETA.</p></div></div>
+          <div class="step-row"><div class="step-num">3</div><div><h3>Proof of delivery</h3><p>Capture a photo, get a signature, and confirm GPS location before marking a job complete.</p></div></div>
+        </div>
+        <div class="feature-card" style="align-self:start;">
+          <div class="ic"><i data-lucide="smartphone"></i></div>
+          <h3>Driver app highlights</h3>
+          <ul style="margin-top:14px; display:flex; flex-direction:column; gap:10px;">
+            <li class="flex items-center gap-8"><i data-lucide="check-circle-2" style="width:16px;height:16px;color:var(--emerald);"></i> Online/offline availability toggle</li>
+            <li class="flex items-center gap-8"><i data-lucide="check-circle-2" style="width:16px;height:16px;color:var(--emerald);"></i> Daily, weekly and monthly earnings</li>
+            <li class="flex items-center gap-8"><i data-lucide="check-circle-2" style="width:16px;height:16px;color:var(--emerald);"></i> One-tap call &amp; navigate</li>
+            <li class="flex items-center gap-8"><i data-lucide="check-circle-2" style="width:16px;height:16px;color:var(--emerald);"></i> Rating &amp; delivery history</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="cta-band wrap">
+      <h2>See it in action</h2>
+      <p>Book a delivery or explore the driver portal with our live demo data.</p>
+      <div class="cta-actions">
+        <a href="book.html" class="btn btn-dark btn-lg">Book a delivery</a>
+        <a href="driver/index.html" class="btn btn-ghost btn-lg">Open driver portal</a>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="footer-slot"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/app.js"></script>
+<script>CCLayout.mountPublic({base:'.'});</script>
+</body>
+</html>

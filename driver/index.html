@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<title>Driver Dashboard — Champions Courier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  .avail-card{background:var(--slate); color:#fff; border-radius:var(--radius-lg); padding:22px 24px; display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;}
+  .avail-card .status-txt{font-family:var(--display); font-size:17px; font-weight:600;}
+  .avail-toggle{width:56px;height:32px;border-radius:999px;background:rgba(255,255,255,.15);position:relative;cursor:pointer;}
+  .avail-toggle::after{content:'';position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s ease;}
+  .avail-toggle.on{background:var(--emerald);} .avail-toggle.on::after{transform:translateX(24px);}
+  .job-mini{border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:10px;}
+</style>
+</head>
+<body>
+<div id="sidebar-slot"></div>
+<div class="app-main">
+<div id="topbar-slot"></div>
+<main class="app-content">
+  <div class="page-head"><div><h1>Hi Kevin 👋</h1><p>Here's your day at a glance.</p></div></div>
+
+  <div class="avail-card">
+    <div><div class="status-txt" id="avail-text">You're online</div><div style="font-size:13px;opacity:.65;">Kapsabet base · Motorbike KMFC 221B</div></div>
+    <div class="avail-toggle on" id="avail-toggle"></div>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card"><div class="top"><div class="icon" style="background:var(--royal-light);color:var(--royal);"><i data-lucide="briefcase"></i></div></div><div class="val">3</div><div class="lbl">Jobs today</div></div>
+    <div class="stat-card"><div class="top"><div class="icon" style="background:var(--emerald-light);color:var(--emerald);"><i data-lucide="check-circle-2"></i></div></div><div class="val">128</div><div class="lbl">Completed deliveries</div></div>
+    <div class="stat-card"><div class="top"><div class="icon" style="background:var(--orange-light);color:var(--orange-deep);"><i data-lucide="banknote"></i></div></div><div class="val">KES 1,850</div><div class="lbl">Today's earnings</div></div>
+    <div class="stat-card"><div class="top"><div class="icon" style="background:var(--amber-light);color:#946400;"><i data-lucide="star"></i></div></div><div class="val">4.9</div><div class="lbl">Driver rating</div></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:20px;">
+    <div class="card card-pad">
+      <div class="flex justify-between items-center" style="margin-bottom:14px;"><h3 style="font-size:16px;">Today's jobs</h3><a href="jobs.html" style="font-size:13.5px;color:var(--royal);font-weight:600;">View all →</a></div>
+      <div id="job-mini-list"></div>
+    </div>
+    <div class="card card-pad">
+      <h3 style="font-size:16px;margin-bottom:14px;">Recent activity</h3>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="flex items-center gap-12"><i data-lucide="check-circle-2" style="width:18px;height:18px;color:var(--emerald);"></i><div style="font-size:13.5px;">Delivered CC-8823405 to Mosoriot</div></div>
+        <div class="flex items-center gap-12"><i data-lucide="package" style="width:18px;height:18px;color:var(--royal);"></i><div style="font-size:13.5px;">Picked up CC-8823401 from Kapsabet</div></div>
+        <div class="flex items-center gap-12"><i data-lucide="banknote" style="width:18px;height:18px;color:var(--orange);"></i><div style="font-size:13.5px;">Weekly payout of KES 8,450 processed</div></div>
+        <div class="flex items-center gap-12"><i data-lucide="star" style="width:18px;height:18px;color:#946400;"></i><div style="font-size:13.5px;">Received a 5★ rating from S. Kiptoo</div></div>
+      </div>
+    </div>
+  </div>
+</main>
+</div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>
+  CCLayout.mountShell('driver','overview');
+  const on = CC.getDriverAvailability('DRV-101');
+  document.getElementById('avail-toggle').classList.toggle('on', on);
+  document.getElementById('avail-text').textContent = on ? "You're online" : "You're offline";
+  document.getElementById('avail-toggle').addEventListener('click', function(){
+    const nowOn = !this.classList.contains('on');
+    this.classList.toggle('on', nowOn);
+    document.getElementById('avail-text').textContent = nowOn ? "You're online" : "You're offline";
+    CC.setDriverAvailability('DRV-101', nowOn);
+    CCApp.toast(nowOn ? 'You are now online' : 'You are now offline', 'info');
+  });
+
+  const jobs = CC.allShipments().filter(s=>s.driverId==='DRV-101' && ['booked','picked_up','in_transit'].includes(s.status)).slice(0,3);
+  document.getElementById('job-mini-list').innerHTML = jobs.map(j=>
+    '<div class="job-mini"><div class="flex justify-between items-center"><span class="mono text-faint" style="font-size:12px;">'+j.trackingCode+'</span><span class="badge badge-orange">'+j.status.replace('_',' ')+'</span></div><div style="font-weight:600;font-size:14px;margin-top:6px;">'+j.pickup+' → '+j.dropoff+'</div><div class="text-faint" style="font-size:12.5px;margin-top:2px;">'+j.packageType+' · KES '+j.price+'</div></div>'
+  ).join('') || '<div class="empty-state"><i data-lucide="check-circle-2"></i><h4>No jobs right now</h4></div>';
+  if(window.lucide) lucide.createIcons();
+</script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<title>Champions Courier — Fast. Secure. Reliable Delivery Across Kenya.</title>
+<meta name="description" content="Champions Courier delivers express, same-day and business logistics across Nandi County, Kapsabet, Eldoret, Kisumu and Nandi Hills.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/public.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  .hero{background:var(--slate); color:#fff; padding:150px 0 100px; position:relative; overflow:hidden;}
+  .hero::before{content:''; position:absolute; inset:0; background:radial-gradient(85% 65% at 18% 0%, #1E4380 0%, transparent 60%);}
+  .hero .wrap{position:relative; z-index:1; display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center;}
+  .hero h1{font-size:clamp(32px,4.6vw,54px); margin:16px 0 18px; max-width:600px;}
+  .hero p.lead{color:rgba(255,255,255,.72); font-size:17px; max-width:520px; margin-bottom:30px;}
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+  .hero-track{margin-top:34px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.16); border-radius:16px; padding:8px; display:flex; gap:8px; max-width:440px; backdrop-filter:blur(8px);}
+  .hero-track input{flex:1; background:transparent; border:none; color:#fff; padding:10px 12px; font-family:var(--mono); font-size:14px;}
+  .hero-track input::placeholder{color:rgba(255,255,255,.4);}
+  .hero-track button{border:none; background:var(--orange); color:#fff; border-radius:10px; padding:10px 18px; font-weight:600; font-size:13.5px;}
+  .hero-visual{background:linear-gradient(160deg,#1E4380,#0A0E1A); border-radius:24px; padding:26px; border:1px solid rgba(255,255,255,.12); box-shadow:var(--shadow-lg);}
+  .hero-visual .row{display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid rgba(255,255,255,.08); font-size:13.5px;}
+  .hero-visual .row:last-child{border-bottom:none;}
+  .hero-visual .track-code{font-family:var(--mono); font-size:12px; color:rgba(255,255,255,.5); margin-bottom:14px;}
+  .coverage-list{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;}
+  .coverage-list span{background:var(--mist-2); border:1px solid var(--line); padding:8px 16px; border-radius:999px; font-size:13.5px; font-weight:600;}
+  @media(max-width:900px){ .hero .wrap{grid-template-columns:1fr;} .hero{padding:130px 0 60px;} }
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<div id="nav-slot"></div>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Nandi County · Eldoret · Kisumu</span>
+        <h1>Delivery that keeps its promises.</h1>
+        <p class="lead">Champions Courier moves parcels, documents and business cargo across Nandi County and beyond — with live tracking, verified drivers, and proof of delivery on every job.</p>
+        <div class="hero-actions">
+          <a href="book.html" class="btn btn-primary btn-lg">Book a delivery <i data-lucide="arrow-right"></i></a>
+          <a href="how-it-works.html" class="btn btn-ghost btn-lg">How it works</a>
+        </div>
+        <form class="hero-track" id="hero-track-form">
+          <input type="text" placeholder="Enter tracking code e.g. CC-8823401" id="hero-track-input">
+          <button type="submit">Track</button>
+        </form>
+      </div>
+      <div class="hero-visual">
+        <div class="track-code">TRACKING · CC-8823401</div>
+        <div class="row"><span>Kapsabet Hub</span><span class="badge badge-emerald">Picked up</span></div>
+        <div class="row"><span>En route to Eldoret</span><span class="badge badge-orange">In transit</span></div>
+        <div class="row"><span>Eldoret Sorting Center</span><span class="badge badge-neutral">Pending</span></div>
+        <div class="row"><span>Delivered</span><span class="badge badge-neutral">Pending</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stat-band">
+    <div class="wrap grid-4">
+      <div><div class="num">18,400+</div><div class="lbl">Parcels moved / month</div></div>
+      <div><div class="num">97.8%</div><div class="lbl">On-time delivery rate</div></div>
+      <div><div class="num">8</div><div class="lbl">Towns covered</div></div>
+      <div><div class="num">42</div><div class="lbl">Active drivers</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">What we move</span>
+        <h2>One courier, every kind of delivery.</h2>
+        <p>From a single envelope to a full crate of farm produce — book the speed and vehicle that fits.</p>
+      </div>
+      <div class="grid-3">
+        <div class="feature-card"><div class="ic">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7l8-4 8 4-8 4-8-4z"/><path d="M4 7v10l8 4 8-4V7"/><path d="M12 11v10"/></svg>
+</div><h3>Parcels &amp; documents</h3><p>Same-day and express options for envelopes, small packages and business mail.</p></div>
+        <div class="feature-card"><div class="ic">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3h18v18H3z"/><path d="M3 9h18M9 21V9"/></svg>
+</div><h3>Business logistics</h3><p>Recurring pickups, bulk orders and invoicing for shops, farms and offices.</p></div>
+        <div class="feature-card"><div class="ic">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+</div><h3>Same-day &amp; express</h3><p>Time-critical deliveries with live ETA and priority driver assignment.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Why Champions Courier</span>
+        <h2>Built for trust, not just speed.</h2>
+      </div>
+      <div class="grid-4">
+        <div class="feature-card"><div class="ic"><i data-lucide="shield-check"></i></div><h3>Verified drivers</h3><p>Every rider is vetted, licensed, and rated by customers.</p></div>
+        <div class="feature-card"><div class="ic"><i data-lucide="map-pin"></i></div><h3>Live tracking</h3><p>Follow your parcel from pickup to doorstep, in real time.</p></div>
+        <div class="feature-card"><div class="ic"><i data-lucide="camera"></i></div><h3>Proof of delivery</h3><p>Photo, signature and GPS-stamped confirmation on every job.</p></div>
+        <div class="feature-card"><div class="ic"><i data-lucide="wallet"></i></div><h3>Transparent pricing</h3><p>Know your price before you book — no hidden charges.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Coverage</span>
+        <h2>Where we deliver</h2>
+      </div>
+      <div class="coverage-list" id="coverage-list"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="cta-band wrap">
+      <h2>Ready to send something?</h2>
+      <p>Get an instant quote and book a rider in under two minutes.</p>
+      <div class="cta-actions">
+        <a href="book.html" class="btn btn-dark btn-lg">Book a delivery</a>
+        <a href="track.html" class="btn btn-ghost btn-lg">Track a parcel</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="footer-slot"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  CCLayout.mountPublic({base:'.'});
+  document.getElementById('coverage-list').innerHTML = CC.TOWNS.map(t=>'<span>'+t+'</span>').join('');
+  document.getElementById('hero-track-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    const v = document.getElementById('hero-track-input').value.trim();
+    window.location.href = 'track.html' + (v ? ('?code='+encodeURIComponent(v)) : '');
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<title>Bookings — Champions Courier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+<div id="sidebar-slot"></div>
+<div class="app-main">
+<div id="topbar-slot"></div>
+<main class="app-content">
+  <div class="page-head">
+    <div><h1>Bookings</h1><p>Book a new delivery or manage recurring pickups.</p></div>
+  </div>
+  <div class="card card-pad" style="max-width:640px;">
+    <h3 style="font-size:16px;margin-bottom:16px;">Book in a few clicks</h3>
+    <p class="text-soft" style="font-size:14px;margin-bottom:20px;">Use our full booking flow to get an instant quote, choose a vehicle, and pay from your wallet.</p>
+    <a href="../book.html" class="btn btn-primary btn-lg"><i data-lucide="plus"></i> Start a new booking</a>
+  </div>
+
+  <div class="card card-pad" style="margin-top:24px;">
+    <div class="flex justify-between items-center" style="margin-bottom:16px;">
+      <h3 style="font-size:16px;">Recurring pickups</h3>
+      <button class="btn btn-outline btn-sm" data-open-modal="#recurring-modal"><i data-lucide="plus"></i> Add schedule</button>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Route</th><th>Frequency</th><th>Next pickup</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Kapsabet → Eldoret</td><td>Weekly, Mondays</td><td>Aug 4, 9:00 AM</td><td><span class="badge badge-emerald">Active</span></td></tr>
+          <tr><td>Kapsabet → Kisumu</td><td>Bi-weekly</td><td>Aug 10, 8:30 AM</td><td><span class="badge badge-neutral">Paused</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+</div>
+
+<div class="overlay"></div>
+<div class="modal" id="recurring-modal">
+  <div class="modal-head"><h3 style="font-size:16px;">New recurring pickup</h3><button class="modal-close" data-close-modal><i data-lucide="x"></i></button></div>
+  <div class="modal-body">
+    <form data-validate data-success="Recurring pickup scheduled" data-reset="true" novalidate>
+      <div class="field"><label>Route</label><select class="input" required><option>Kapsabet → Eldoret</option><option>Kapsabet → Kisumu</option><option>Eldoret → Kisumu</option></select></div>
+      <div class="field"><label>Frequency</label><select class="input" required><option>Weekly</option><option>Bi-weekly</option><option>Monthly</option></select></div>
+      <div class="field"><label>Pickup time</label><input class="input" type="time" required></div>
+      <button class="btn btn-primary btn-block" type="submit">Save schedule</button>
+    </form>
+  </div>
+</div>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>CCLayout.mountShell('customer','bookings',{searchPlaceholder:'Search bookings...'});</script>
+</body>
+</html>

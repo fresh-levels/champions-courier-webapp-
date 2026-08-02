@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<title>Profile Setup — Champions Courier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/auth.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="auth-body">
+<div class="auth-topbar"><a href="../index.html" class="logo"><span class="logo-mark" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;"><img src="../assets/img/logo-mark.png" alt="Champions Courier" style="width:100%;height:100%;object-fit:contain;"></span>Champions Courier</a></div>
+<div class="auth-wrap">
+  <div class="auth-card" style="max-width:460px;">
+    <h1>Complete your profile</h1>
+    <p class="sub">A few more details so we can personalize your account.</p>
+    <form id="ps-form" data-validate data-success="Profile complete — welcome to Champions Courier" novalidate>
+      <div class="field"><label for="ps-town">Home town</label>
+        <select class="input" id="ps-town" required><option value="">Select a town</option><option>Kapsabet</option><option>Nandi Hills</option><option>Eldoret</option><option>Kisumu</option></select>
+      </div>
+      <div class="field"><label for="ps-addr">Default address</label><input class="input" id="ps-addr" placeholder="Street, landmark" required><span class="error"><i data-lucide="alert-circle"></i>Enter an address</span></div>
+      <div class="field"><label>Notification preferences</label>
+        <label class="checkbox-row" style="margin-bottom:8px;"><input type="checkbox" checked> Email updates</label>
+        <label class="checkbox-row"><input type="checkbox" checked> SMS updates</label>
+      </div>
+      <button class="btn btn-primary btn-block btn-lg" type="submit">Finish setup</button>
+    </form>
+  </div>
+</div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>
+  document.getElementById('ps-form').addEventListener('cc:submitted', function(){
+    const sess = CC.getSession() || {role:'customer', name:'Alice Wanjiru'};
+    setTimeout(()=>{ window.location.href = sess.role === 'driver' ? '../driver/index.html' : '../dashboard/index.html'; }, 700);
+  });
+</script>
+</body>
+</html>

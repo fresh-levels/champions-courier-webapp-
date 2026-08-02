@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<title>Driver Profile — Champions Courier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+<div id="sidebar-slot"></div>
+<div class="app-main">
+<div id="topbar-slot"></div>
+<main class="app-content">
+  <div class="page-head"><div><h1>Driver Profile</h1><p>Your account and vehicle details.</p></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:920px;">
+    <div class="card card-pad">
+      <div class="flex items-center gap-12" style="margin-bottom:20px;"><span class="avatar" style="width:64px;height:64px;font-size:20px;">KC</span><div><h3 style="font-size:16px;">Kevin Chirchir</h3><div class="flex items-center gap-8" style="margin-top:4px;"><i data-lucide="star" style="width:14px;height:14px;color:#946400;"></i><span style="font-size:13px;">4.9 rating · 128 deliveries</span></div></div></div>
+      <form data-validate data-success="Profile updated" novalidate>
+        <div class="field"><label>Full name</label><input class="input" value="Kevin Chirchir" required></div>
+        <div class="field"><label>Phone</label><input class="input" value="+254 712 334 501" required></div>
+        <div class="field"><label>Email</label><input class="input" type="email" value="kevin.c@championscourier.co.ke" required></div>
+        <button class="btn btn-primary" type="submit">Save changes</button>
+      </form>
+    </div>
+    <div class="card card-pad">
+      <h3 style="font-size:16px;margin-bottom:16px;">Vehicle &amp; documents</h3>
+      <div class="field"><label>Vehicle</label><input class="input" value="Motorbike — Boxer BM150" readonly></div>
+      <div class="field"><label>Registration plate</label><input class="input" value="KMFC 221B" readonly></div>
+      <div class="field"><label>License status</label><div><span class="badge badge-emerald">Valid — expires Mar 2027</span></div></div>
+      <button class="btn btn-outline" style="margin-top:8px;"><i data-lucide="upload"></i> Upload updated documents</button>
+    </div>
+  </div>
+</main>
+</div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>CCLayout.mountShell('driver','profile');</script>
+</body>
+</html>

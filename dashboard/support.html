@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<title>Support — Champions Courier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+<div id="sidebar-slot"></div>
+<div class="app-main">
+<div id="topbar-slot"></div>
+<main class="app-content">
+  <div class="page-head"><div><h1>Support</h1><p>Raise a ticket or browse quick answers.</p></div></div>
+  <div style="display:grid; grid-template-columns:1.2fr .8fr; gap:20px;">
+    <div class="card card-pad">
+      <h3 style="font-size:16px;margin-bottom:16px;">New support ticket</h3>
+      <form data-validate data-success="Ticket submitted — we'll reply within a few hours" data-reset="true" novalidate>
+        <div class="field"><label>Related order (optional)</label><input class="input" placeholder="e.g. CC-8823401"></div>
+        <div class="field"><label>Topic</label><select class="input" required><option value="">Select a topic</option><option>Delivery delay</option><option>Damaged item</option><option>Payment issue</option><option>Driver conduct</option><option>Other</option></select></div>
+        <div class="field"><label>Details</label><textarea class="input" required></textarea><span class="error"><i data-lucide="alert-circle"></i>Tell us what happened</span></div>
+        <button class="btn btn-primary btn-block" type="submit">Submit ticket</button>
+      </form>
+    </div>
+    <div>
+      <div class="card card-pad" style="margin-bottom:16px;"><h4 style="font-size:14.5px;margin-bottom:8px;">Recent tickets</h4>
+        <div style="font-size:13.5px;color:var(--ink-soft);padding:10px 0;border-bottom:1px solid var(--line-soft);">#4021 — Delivery delay <span class="badge badge-emerald" style="float:right;">Resolved</span></div>
+        <div style="font-size:13.5px;color:var(--ink-soft);padding:10px 0;">#3994 — Payment issue <span class="badge badge-orange" style="float:right;">In progress</span></div>
+      </div>
+      <div class="card card-pad"><h4 style="font-size:14.5px;margin-bottom:8px;">Need it faster?</h4><p class="text-faint" style="font-size:13px;margin-bottom:12px;">Call us Mon–Sat, 7am–8pm.</p><a href="tel:+254700552100" class="btn btn-outline btn-block"><i data-lucide="phone"></i> +254 700 552 100</a></div>
+    </div>
+  </div>
+</main>
+</div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>CCLayout.mountShell('customer','support');</script>
+</body>
+</html>

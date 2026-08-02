@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<title>Dashboard — Champions Courier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+<div id="sidebar-slot"></div>
+<div class="app-main">
+<div id="topbar-slot"></div>
+<main class="app-content">
+  <div class="page-head">
+    <div><h1>Welcome back, Alice 👋</h1><p>Here's what's happening with your deliveries.</p></div>
+    <a href="bookings.html" class="btn btn-primary"><i data-lucide="plus"></i> New booking</a>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card"><div class="top"><div class="icon" style="background:var(--royal-light);color:var(--royal);"><i data-lucide="package"></i></div></div><div class="val" id="s-active">—</div><div class="lbl">Active orders</div></div>
+    <div class="stat-card"><div class="top"><div class="icon" style="background:var(--emerald-light);color:var(--emerald);"><i data-lucide="check-circle-2"></i></div></div><div class="val" id="s-delivered">—</div><div class="lbl">Delivered this month</div><div class="delta up"><i data-lucide="arrow-up-right" style="width:13px;height:13px;"></i> 12% vs last month</div></div>
+    <div class="stat-card"><div class="top"><div class="icon" style="background:var(--orange-light);color:var(--orange-deep);"><i data-lucide="wallet"></i></div></div><div class="val">KES 2,450</div><div class="lbl">Wallet balance</div></div>
+    <div class="stat-card"><div class="top"><div class="icon" style="background:var(--amber-light);color:#946400;"><i data-lucide="star"></i></div></div><div class="val">4.9</div><div class="lbl">Your rating from drivers</div></div>
+  </div>
+
+  <div class="card card-pad" style="margin-bottom:24px;">
+    <div class="flex justify-between items-center" style="margin-bottom:16px;">
+      <h3 style="font-size:16px;">Recent orders</h3>
+      <a href="orders.html" style="font-size:13.5px; color:var(--royal); font-weight:600;">View all</a>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table" id="orders-table">
+        <thead><tr><th>Tracking code</th><th>Route</th><th>Status</th><th>Price</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid-2" style="display:grid; grid-template-columns:1.4fr 1fr; gap:20px;">
+    <div class="card card-pad">
+      <h3 style="font-size:16px; margin-bottom:16px;">Deliveries by status</h3>
+      <div id="status-bars"></div>
+    </div>
+    <div class="card card-pad">
+      <h3 style="font-size:16px; margin-bottom:16px;">Quick actions</h3>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <a href="bookings.html" class="btn btn-outline btn-block" style="justify-content:flex-start;"><i data-lucide="calendar-plus"></i> Book a delivery</a>
+        <a href="../track.html" class="btn btn-outline btn-block" style="justify-content:flex-start;"><i data-lucide="search"></i> Track a parcel</a>
+        <a href="wallet.html" class="btn btn-outline btn-block" style="justify-content:flex-start;"><i data-lucide="wallet"></i> Top up wallet</a>
+        <a href="support.html" class="btn btn-outline btn-block" style="justify-content:flex-start;"><i data-lucide="life-buoy"></i> Contact support</a>
+      </div>
+    </div>
+  </div>
+</main>
+</div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>
+  CCLayout.mountShell('customer','overview',{searchPlaceholder:'Search orders...'});
+  const STATUS_LABEL = {booked:'Booked', picked_up:'Picked up', in_transit:'In transit', delivered:'Delivered', cancelled:'Cancelled'};
+  const STATUS_BADGE = {booked:'badge-neutral', picked_up:'badge-orange', in_transit:'badge-orange', delivered:'badge-emerald', cancelled:'badge-danger'};
+  const orders = CC.allShipments().filter(s=>s.customerId==='CUS-2201').slice(0,5);
+  document.getElementById('s-active').textContent = CC.allShipments().filter(s=>s.customerId==='CUS-2201' && ['booked','picked_up','in_transit'].includes(s.status)).length;
+  document.getElementById('s-delivered').textContent = CC.allShipments().filter(s=>s.customerId==='CUS-2201' && s.status==='delivered').length;
+  document.querySelector('#orders-table tbody').innerHTML = orders.map(o=>
+    '<tr><td class="mono">'+o.trackingCode+'</td><td>'+o.pickup+' → '+o.dropoff+'</td><td><span class="badge '+STATUS_BADGE[o.status]+'">'+STATUS_LABEL[o.status]+'</span></td><td>KES '+o.price.toLocaleString()+'</td><td><a href="../track.html?code='+o.trackingCode+'" style="color:var(--royal);font-weight:600;font-size:13px;">Track →</a></td></tr>'
+  ).join('') || '<tr><td colspan="5"><div class="empty-state"><i data-lucide="inbox"></i><h4>No orders yet</h4><p>Book your first delivery to see it here.</p></div></td></tr>';
+
+  const counts = {};
+  ['booked','picked_up','in_transit','delivered','cancelled'].forEach(s=> counts[s] = CC.allShipments().filter(o=>o.customerId==='CUS-2201' && o.status===s).length);
+  const max = Math.max(1,...Object.values(counts));
+  document.getElementById('status-bars').innerHTML = Object.entries(counts).map(([k,v])=>
+    '<div style="margin-bottom:14px;"><div class="flex justify-between" style="font-size:13px;margin-bottom:6px;"><span>'+STATUS_LABEL[k]+'</span><span class="text-faint">'+v+'</span></div><div class="progress"><span style="width:'+(v/max*100)+'%; background:'+({booked:'#8A90A8',picked_up:'#B8892E',in_transit:'#1E4FA0',delivered:'#0FBE87',cancelled:'#E23D3D'}[k])+';"></span></div></div>'
+  ).join('');
+  if(window.lucide) lucide.createIcons();
+</script>
+</body>
+</html>

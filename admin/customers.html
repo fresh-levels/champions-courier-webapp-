@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<title>Customers — Champions Courier Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+<div id="sidebar-slot"></div>
+<div class="app-main">
+<div id="topbar-slot"></div>
+<main class="app-content">
+  <div class="page-head"><div><h1>Customers</h1><p>Registered accounts and order history.</p></div></div>
+  <div class="card">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Customer</th><th>Email</th><th>Phone</th><th>Orders</th><th>Joined</th></tr></thead>
+        <tbody id="cust-body"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+</div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>
+  CCLayout.mountShell('admin','customers');
+  document.querySelector('#cust-body').innerHTML = CC.CUSTOMERS.map(c=>{
+    const orderCount = CC.allShipments().filter(o=>o.customerId===c.id).length;
+    return '<tr><td class="flex items-center gap-12"><span class="avatar">'+c.name.split(" ").map(w=>w[0]).slice(0,2).join("")+'</span>'+c.name+'</td><td>'+c.email+'</td><td>'+c.phone+'</td><td>'+orderCount+'</td><td>'+new Date(c.joined).toLocaleDateString()+'</td></tr>';
+  }).join('');
+</script>
+</body>
+</html>

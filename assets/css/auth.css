@@ -1,0 +1,34 @@
+/* ===========================================================
+   Champions Courier — Auth Pages
+=========================================================== */
+body.auth-body{
+  background:var(--slate); min-height:100vh; display:flex; flex-direction:column;
+}
+.auth-topbar{padding:22px 28px;}
+.auth-topbar .logo{display:flex; align-items:center; gap:10px; font-family:var(--display); font-weight:700; font-size:16.5px; color:#fff;}
+.auth-wrap{flex:1; display:flex; align-items:center; justify-content:center; padding:20px;}
+.auth-card{width:100%; max-width:420px; background:var(--white); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg); padding:36px 32px;}
+.auth-card h1{font-size:22px; margin-bottom:6px;}
+.auth-card .sub{color:var(--ink-faint); font-size:14px; margin-bottom:26px;}
+.auth-divider{display:flex; align-items:center; gap:12px; color:var(--ink-faint); font-size:12.5px; margin:20px 0;}
+.auth-divider::before,.auth-divider::after{content:''; flex:1; height:1px; background:var(--line);}
+.auth-foot{text-align:center; font-size:13.5px; color:var(--ink-faint); margin-top:20px;}
+.auth-foot a{color:var(--royal); font-weight:600;}
+.role-pick{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:18px;}
+.role-opt{border:1.5px solid var(--line); border-radius:12px; padding:14px; text-align:center; cursor:pointer;}
+.role-opt.active{border-color:var(--royal); background:var(--royal-light);}
+.role-opt svg{width:20px; height:20px; margin-bottom:6px;}
+.strength-bar{display:flex; gap:4px; margin-top:8px;}
+.strength-bar span{height:4px; flex:1; border-radius:999px; background:var(--line);}
+.auth-illustration{display:none;}
+@media(min-width:960px){
+  .auth-wrap{gap:0;}
+  .auth-split{display:grid; grid-template-columns:1fr 1fr; max-width:920px; width:100%; background:var(--white); border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-lg);}
+  .auth-illustration{display:flex; flex-direction:column; justify-content:center; background:linear-gradient(160deg,#1E4380,#0A0E1A); color:#fff; padding:44px;}
+  .auth-illustration h2{color:#fff; font-size:24px; margin-bottom:12px;}
+  .auth-illustration p{color:rgba(255,255,255,.7); font-size:14.5px;}
+  .auth-illustration .stat{margin-top:28px; padding-top:20px; border-top:1px solid rgba(255,255,255,.15); display:flex; gap:24px;}
+  .auth-illustration .stat b{display:block; font-family:var(--display); font-size:22px; color:var(--orange);}
+  .auth-illustration .stat span{font-size:12px; color:rgba(255,255,255,.6);}
+  .auth-card{box-shadow:none; border-radius:0;}
+}

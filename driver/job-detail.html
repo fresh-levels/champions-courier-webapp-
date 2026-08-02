@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<title>Job Detail — Champions Courier Driver</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  .route-preview{background:linear-gradient(135deg,#EEF1FD,#F5F7FC); border:1px dashed var(--line); border-radius:16px; height:180px; position:relative; overflow:hidden; margin-bottom:16px;}
+  .route-preview svg{width:100%; height:100%;}
+  .nav-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px;}
+  .eta-strip{display:flex; gap:20px; padding:14px 16px; background:var(--mist-2); border-radius:12px; margin-bottom:16px;}
+  .eta-strip div{flex:1; text-align:center;}
+  .eta-strip .v{font-family:var(--display); font-weight:700; font-size:18px;}
+  .eta-strip .l{font-size:11.5px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.04em;}
+  .pod-step{border:1px solid var(--line); border-radius:14px; padding:18px; margin-bottom:14px;}
+  .pod-step h4{font-size:14.5px; margin-bottom:10px; display:flex; align-items:center; gap:8px;}
+  .pod-step h4 .num{width:22px;height:22px;border-radius:50%;background:var(--royal);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;font-family:var(--body);}
+  .upload-zone{border:1.5px dashed var(--line); border-radius:12px; padding:24px; text-align:center; cursor:pointer; transition:border-color .2s ease;}
+  .upload-zone:hover{border-color:var(--royal);}
+  .photo-thumbs{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;}
+  .photo-thumbs .thumb{width:64px; height:64px; border-radius:10px; background:var(--mist-2); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;}
+  .photo-thumbs .thumb img{width:100%; height:100%; object-fit:cover;}
+  .photo-thumbs .thumb button{position:absolute; top:2px; right:2px; background:rgba(10,14,26,.6); color:#fff; border:none; width:18px; height:18px; border-radius:50%; font-size:11px;}
+  #sig-pad{width:100%; height:140px; border:1.5px solid var(--line); border-radius:12px; touch-action:none; background:#fff;}
+  .pod-done{text-align:center; padding:50px 20px;}
+  .pod-done .ic{width:74px;height:74px;border-radius:50%;background:var(--emerald-light);color:var(--emerald);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;}
+  .pod-done .ic svg{width:36px;height:36px;}
+  .gps-chip{display:inline-flex; align-items:center; gap:6px; background:var(--mist-2); padding:6px 12px; border-radius:999px; font-family:var(--mono); font-size:12px; color:var(--ink-soft);}
+</style>
+</head>
+<body>
+<div id="sidebar-slot"></div>
+<div class="app-main">
+<div id="topbar-slot"></div>
+<main class="app-content">
+  <div class="breadcrumbs"><a href="jobs.html">Today's Jobs</a><i data-lucide="chevron-right"></i><span id="bc-code">Job</span></div>
+  <div class="page-head"><div><h1 id="job-title">Job detail</h1><p id="job-sub"></p></div><span class="badge badge-royal" id="job-status-badge">In transit</span></div>
+
+  <div style="display:grid; grid-template-columns:1.2fr .8fr; gap:20px; align-items:start;">
+    <div>
+      <div class="card card-pad" style="margin-bottom:20px;">
+        <h3 style="font-size:16px; margin-bottom:14px;">Navigation</h3>
+        <div class="route-preview">
+          <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+            <path d="M30 140 C 120 40, 260 160, 370 40" stroke="#1E4FA0" stroke-width="3" fill="none" stroke-dasharray="8 8"/>
+            <circle cx="30" cy="140" r="7" fill="#0FBE87"/>
+            <circle cx="370" cy="40" r="7" fill="#B8892E"/>
+          </svg>
+        </div>
+        <div class="eta-strip">
+          <div><div class="v" id="nav-eta">24 min</div><div class="l">ETA</div></div>
+          <div><div class="v" id="nav-dist">9.2 km</div><div class="l">Remaining</div></div>
+          <div><div class="v" id="nav-speed">Express</div><div class="l">Speed tier</div></div>
+        </div>
+        <div class="nav-grid">
+          <a class="btn btn-dark" id="gmaps-link" target="_blank" rel="noopener"><i data-lucide="map"></i> Open in Google Maps</a>
+          <a class="btn btn-outline" id="amaps-link" target="_blank" rel="noopener"><i data-lucide="map-pin"></i> Open in Apple Maps</a>
+        </div>
+        <p class="text-faint" style="font-size:12.5px;">Current location: <span id="cur-loc" class="mono">locating…</span></p>
+      </div>
+
+      <div class="card card-pad">
+        <h3 style="font-size:16px; margin-bottom:14px;">Delivery details</h3>
+        <div class="job-grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px;">
+          <div><div class="text-faint" style="font-size:11px;text-transform:uppercase;">Customer</div><div style="font-weight:600;font-size:14px;" id="d-customer">—</div></div>
+          <div><div class="text-faint" style="font-size:11px;text-transform:uppercase;">Package</div><div style="font-weight:600;font-size:14px;" id="d-package">—</div></div>
+          <div><div class="text-faint" style="font-size:11px;text-transform:uppercase;">Weight</div><div style="font-weight:600;font-size:14px;" id="d-weight">—</div></div>
+          <div><div class="text-faint" style="font-size:11px;text-transform:uppercase;">Est. earnings</div><div style="font-weight:600;font-size:14px;" id="d-earn">—</div></div>
+        </div>
+        <p class="text-faint" style="font-size:13px;margin-top:14px;" id="d-notes"></p>
+      </div>
+    </div>
+
+    <div class="card card-pad" id="pod-panel">
+      <h3 style="font-size:16px; margin-bottom:16px;">Proof of delivery</h3>
+
+      <div class="pod-step">
+        <h4><span class="num">1</span> Delivery photo</h4>
+        <label class="upload-zone" for="pod-photo-input">
+          <i data-lucide="camera" style="width:26px;height:26px;color:var(--ink-faint);"></i>
+          <p style="font-size:13px;margin-top:8px;">Tap to capture or upload photo(s)</p>
+        </label>
+        <input type="file" id="pod-photo-input" accept="image/*" capture="environment" multiple class="hidden">
+        <div class="photo-thumbs" id="photo-thumbs"></div>
+      </div>
+
+      <div class="pod-step">
+        <h4><span class="num">2</span> Recipient signature</h4>
+        <canvas id="sig-pad"></canvas>
+        <div class="flex justify-between" style="margin-top:8px;"><span class="text-faint" style="font-size:12px;">Sign above</span><button class="btn btn-outline btn-sm" id="sig-clear" type="button">Clear</button></div>
+      </div>
+
+      <div class="pod-step">
+        <h4><span class="num">3</span> Confirmation details</h4>
+        <div class="field"><label>Recipient name</label><input class="input" id="pod-recipient" required></div>
+        <div class="field"><label>Delivery notes (optional)</label><textarea class="input" id="pod-notes" placeholder="e.g. Left with security guard"></textarea></div>
+        <div class="flex gap-8" style="flex-wrap:wrap;">
+          <span class="gps-chip"><i data-lucide="map-pin" style="width:12px;height:12px;"></i> <span id="pod-gps">Fetching GPS…</span></span>
+          <span class="gps-chip"><i data-lucide="clock" style="width:12px;height:12px;"></i> <span id="pod-time"></span></span>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-block btn-lg" id="pod-submit" style="margin-top:6px;"><i data-lucide="check"></i> Confirm delivery</button>
+    </div>
+
+    <div class="card card-pad pod-done hidden" id="pod-success">
+      <div class="ic"><i data-lucide="check"></i></div>
+      <h2>Delivery confirmed!</h2>
+      <p class="text-faint" style="margin:8px 0 20px;">Proof of delivery has been saved to this order.</p>
+      <a href="jobs.html" class="btn btn-primary">Back to jobs</a>
+    </div>
+  </div>
+</main>
+</div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>
+  CCLayout.mountShell('driver','jobs');
+  const params = new URLSearchParams(location.search);
+  const code = params.get('code');
+  const job = CC.findShipment(code) || CC.allShipments()[0];
+  document.getElementById('bc-code').textContent = job.trackingCode;
+  document.getElementById('job-title').textContent = job.pickup + ' → ' + job.dropoff;
+  document.getElementById('job-sub').textContent = job.trackingCode + ' · Deadline ' + job.deadline;
+  const customer = CC.CUSTOMERS.find(c=>c.id===job.customerId) || {name:'Customer'};
+  document.getElementById('d-customer').textContent = customer.name;
+  document.getElementById('d-package').textContent = job.packageType;
+  document.getElementById('d-weight').textContent = job.weightKg + ' kg';
+  document.getElementById('d-earn').textContent = 'KES ' + Math.round(job.price*0.7);
+  document.getElementById('d-notes').textContent = job.notes ? ('Notes: ' + job.notes) : 'No delivery notes.';
+  document.getElementById('nav-speed').textContent = job.speed.charAt(0).toUpperCase()+job.speed.slice(1);
+  const dist = CC.distanceBetween(job.pickup, job.dropoff);
+  document.getElementById('nav-dist').textContent = dist + ' km';
+  document.getElementById('nav-eta').textContent = Math.round(dist*2.6) + ' min';
+  document.getElementById('gmaps-link').href = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(job.dropoff + ', Kenya');
+  document.getElementById('amaps-link').href = 'https://maps.apple.com/?daddr=' + encodeURIComponent(job.dropoff + ', Kenya');
+
+  // Mock "current location" + GPS (uses real geolocation if the user grants it, else a demo coordinate)
+  function setLoc(el, fallback){
+    if(navigator.geolocation){
+      navigator.geolocation.getCurrentPosition(
+        pos => el.textContent = pos.coords.latitude.toFixed(4)+', '+pos.coords.longitude.toFixed(4),
+        () => el.textContent = fallback,
+        {timeout:3000}
+      );
+    } else el.textContent = fallback;
+  }
+  setLoc(document.getElementById('cur-loc'), '0.2038° N, 35.1120° E (Kapsabet)');
+  setLoc(document.getElementById('pod-gps'), '0.2038° N, 35.1120° E');
+  document.getElementById('pod-time').textContent = new Date().toLocaleString();
+
+  // Photo capture
+  let photos = [];
+  document.getElementById('pod-photo-input').addEventListener('change', function(e){
+    Array.from(e.target.files).forEach(file=>{
+      const url = URL.createObjectURL(file);
+      photos.push(url);
+      renderThumbs();
+    });
+  });
+  function renderThumbs(){
+    document.getElementById('photo-thumbs').innerHTML = photos.map((p,i)=> '<div class="thumb"><img src="'+p+'"><button data-i="'+i+'">×</button></div>').join('');
+    document.querySelectorAll('.photo-thumbs button').forEach(b=> b.addEventListener('click', ()=>{ photos.splice(+b.dataset.i,1); renderThumbs(); }));
+    if(window.lucide) lucide.createIcons();
+  }
+
+  // Signature pad
+  const canvas = document.getElementById('sig-pad');
+  const ctx = canvas.getContext('2d');
+  function resizeCanvas(){ const r = canvas.getBoundingClientRect(); canvas.width = r.width*2; canvas.height = r.height*2; ctx.scale(2,2); ctx.strokeStyle='#0A0E1A'; ctx.lineWidth=2; ctx.lineCap='round'; }
+  resizeCanvas();
+  let drawing = false, hasSig = false;
+  function pos(e){ const r = canvas.getBoundingClientRect(); const t = e.touches ? e.touches[0] : e; return {x:(t.clientX-r.left), y:(t.clientY-r.top)}; }
+  function start(e){ drawing = true; hasSig = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x,p.y); e.preventDefault(); }
+  function move(e){ if(!drawing) return; const p = pos(e); ctx.lineTo(p.x,p.y); ctx.stroke(); e.preventDefault(); }
+  function end(){ drawing = false; }
+  ['mousedown','touchstart'].forEach(ev=>canvas.addEventListener(ev,start));
+  ['mousemove','touchmove'].forEach(ev=>canvas.addEventListener(ev,move));
+  ['mouseup','mouseleave','touchend'].forEach(ev=>canvas.addEventListener(ev,end));
+  document.getElementById('sig-clear').addEventListener('click', ()=>{ ctx.clearRect(0,0,canvas.width,canvas.height); hasSig=false; });
+
+  document.getElementById('pod-submit').addEventListener('click', function(){
+    const recipient = document.getElementById('pod-recipient').value.trim();
+    if(!recipient){ CCApp.toast('Enter the recipient name','error'); document.getElementById('pod-recipient').closest('.field').classList.add('has-error'); return; }
+    if(photos.length===0){ CCApp.toast('Add at least one delivery photo','error'); return; }
+    if(!hasSig){ CCApp.toast('Recipient signature is required','error'); return; }
+    this.classList.add('loading'); this.disabled = true;
+    setTimeout(()=>{
+      CC.savePod(job.trackingCode, {
+        recipient, notes: document.getElementById('pod-notes').value, photos: photos.length,
+        gps: document.getElementById('pod-gps').textContent, time: new Date().toISOString()
+      });
+      const st = JSON.parse(localStorage.getItem('cc_state_v1')||'{}');
+      st.jobStatus = st.jobStatus || {}; st.jobStatus[job.trackingCode] = 'delivered';
+      localStorage.setItem('cc_state_v1', JSON.stringify(st));
+      document.getElementById('pod-panel').classList.add('hidden');
+      document.getElementById('pod-success').classList.remove('hidden');
+      CCApp.toast('Delivery confirmed — proof saved', 'success');
+    }, 1000);
+  });
+  if(window.lucide) lucide.createIcons();
+</script>
+</body>
+</html>

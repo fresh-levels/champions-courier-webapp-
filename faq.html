@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<title>FAQ — Champions Courier</title>
+<meta name="description" content="Answers to common questions about booking, tracking and pricing with Champions Courier.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/public.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<div id="nav-slot"></div>
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Support</span>
+      <h1>Frequently asked questions</h1>
+      <p>Can't find what you need? <a href="contact.html" style="color:var(--orange); text-decoration:underline;">Contact our support team</a>.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap" style="max-width:760px;">
+      <div class="faq-item open">
+        <div class="faq-q">How long does delivery take? <i data-lucide="plus"></i></div>
+        <div class="faq-a"><p>Standard delivery is next-day within town or 1–2 days across towns. Express is same-day in most cases, and same-day delivery is guaranteed within hours of pickup.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How is the price calculated? <i data-lucide="plus"></i></div>
+        <div class="faq-a"><p>Price is based on a base fare, distance between pickup and drop-off, package weight, chosen vehicle, and delivery speed. You'll always see the total before you confirm.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can I track my parcel in real time? <i data-lucide="plus"></i></div>
+        <div class="faq-a"><p>Yes — every order gets a tracking code you can use on our Track page to see live status, driver assignment, and delivery timeline.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What is proof of delivery? <i data-lucide="plus"></i></div>
+        <div class="faq-a"><p>Every delivery is confirmed with a photo, the recipient's signature, their name, and a GPS-stamped timestamp — visible in your dashboard once delivered.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How do I pay? <i data-lucide="plus"></i></div>
+        <div class="faq-a"><p>You can pay from your in-app wallet, by card at checkout, or cash on delivery depending on the route.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How do I become a driver? <i data-lucide="plus"></i></div>
+        <div class="faq-a"><p>Register an account and select "Driver" during profile setup, or reach out via our Contact page — we'll walk you through vehicle and license verification.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What towns do you cover? <i data-lucide="plus"></i></div>
+        <div class="faq-a"><p>Kapsabet, Nandi Hills, Eldoret, Kisumu, Kabiyet, Kaptumo, Mosoriot and Kobujoi, with more towns added regularly.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="footer-slot"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  CCLayout.mountPublic({base:'.'});
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    item.querySelector('.faq-q').addEventListener('click', ()=>{
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+      if(!wasOpen) item.classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>

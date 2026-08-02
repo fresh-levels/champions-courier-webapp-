@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<title>Notifications — Champions Courier Driver</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>.notif-item{display:flex;gap:14px;padding:16px 4px;border-bottom:1px solid var(--line-soft);} .notif-item:last-child{border-bottom:none;} .notif-item .ic{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;} .notif-item.unread{background:var(--royal-light);border-radius:12px;} .notif-item h4{font-size:14px;margin-bottom:3px;} .notif-item p{font-size:13px;color:var(--ink-soft);} .notif-item .time{font-size:11.5px;color:var(--ink-faint);margin-top:4px;}</style>
+</head>
+<body>
+<div id="sidebar-slot"></div>
+<div class="app-main">
+<div id="topbar-slot"></div>
+<main class="app-content">
+  <div class="page-head"><div><h1>Notifications</h1><p>Job assignments, payments and announcements.</p></div></div>
+  <div class="card card-pad" id="notif-list"></div>
+</main>
+</div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>
+  CCLayout.mountShell('driver','notifications');
+  const ICONS = {job:{i:'briefcase',bg:'var(--royal-light)',c:'var(--royal)'}, payment:{i:'banknote',bg:'var(--emerald-light)',c:'var(--emerald)'}, announcement:{i:'megaphone',bg:'var(--orange-light)',c:'var(--orange-deep)'}};
+  const list = CC.NOTIFICATIONS.filter(n=>n.role==='driver');
+  document.getElementById('notif-list').innerHTML = list.map(n=>{
+    const ic = ICONS[n.type] || ICONS.job;
+    return '<div class="notif-item '+(n.unread?'unread':'')+'"><div class="ic" style="background:'+ic.bg+';color:'+ic.c+';"><i data-lucide="'+ic.i+'"></i></div><div><h4>'+n.title+'</h4><p>'+n.body+'</p><div class="time">'+n.time+'</div></div></div>';
+  }).join('');
+  if(window.lucide) lucide.createIcons();
+</script>
+</body>
+</html>

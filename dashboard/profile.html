@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<title>Profile — Champions Courier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+<div id="sidebar-slot"></div>
+<div class="app-main">
+<div id="topbar-slot"></div>
+<main class="app-content">
+  <div class="page-head"><div><h1>Profile</h1><p>Your personal information.</p></div></div>
+  <div class="card card-pad" style="max-width:620px;">
+    <div class="flex items-center gap-12" style="margin-bottom:24px;">
+      <span class="avatar" style="width:64px;height:64px;font-size:20px;">AW</span>
+      <div><button class="btn btn-outline btn-sm">Change photo</button></div>
+    </div>
+    <form data-validate data-success="Profile updated" novalidate>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div class="field"><label>Full name</label><input class="input" value="Alice Wanjiru" required></div>
+        <div class="field"><label>Phone</label><input class="input" value="+254 722 448 190" required></div>
+      </div>
+      <div class="field"><label>Email</label><input class="input" type="email" value="alice.wanjiru@gmail.com" required></div>
+      <div class="field"><label>Default address</label><input class="input" value="Kapsabet Town, near Nandi Hills Rd" required></div>
+      <button class="btn btn-primary" type="submit">Save changes</button>
+    </form>
+  </div>
+</main>
+</div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>CCLayout.mountShell('customer','profile');</script>
+</body>
+</html>

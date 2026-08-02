@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<title>Track a Parcel — Champions Courier</title>
+<meta name="description" content="Track your Champions Courier parcel in real time across Nandi County, Kapsabet, Eldoret and Kisumu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/public.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  .track-shell{padding:130px 0 80px;}
+  .track-search{display:flex; gap:10px; max-width:520px; margin:18px 0 0;}
+  .track-search input{flex:1; padding:14px 18px; border-radius:14px; border:1px solid var(--line); font-family:var(--mono); font-size:14.5px;}
+  .track-result{margin-top:32px; display:grid; grid-template-columns:1.2fr .8fr; gap:24px; align-items:start;}
+  .timeline{position:relative; padding-left:8px;}
+  .tl-item{display:flex; gap:16px; padding-bottom:26px; position:relative;}
+  .tl-item::before{content:''; position:absolute; left:11px; top:26px; bottom:0; width:2px; background:var(--line);}
+  .tl-item:last-child::before{display:none;}
+  .tl-dot{width:24px; height:24px; border-radius:50%; background:var(--mist-2); border:2px solid var(--line); display:flex; align-items:center; justify-content:center; flex-shrink:0; z-index:1;}
+  .tl-item.done .tl-dot{background:var(--emerald); border-color:var(--emerald); color:#fff;}
+  .tl-item.done .tl-dot svg{width:13px; height:13px;}
+  .tl-item.cancelled .tl-dot{background:var(--danger); border-color:var(--danger); color:#fff;}
+  .tl-label{font-weight:600; font-size:14.5px;}
+  .tl-meta{font-size:12.5px; color:var(--ink-faint); margin-top:2px;}
+  .no-result{text-align:center; padding:60px 24px;}
+  @media(max-width:860px){ .track-result{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<div id="nav-slot"></div>
+<main id="main">
+<section class="track-shell">
+  <div class="wrap">
+    <span class="eyebrow">Track a parcel</span>
+    <h1 style="margin:12px 0 6px;">Where's my delivery?</h1>
+    <p class="text-soft">Enter your tracking code — it looks like CC-8823401.</p>
+    <form class="track-search" id="track-form">
+      <input type="text" id="track-input" placeholder="e.g. CC-8823401" autocomplete="off">
+      <button class="btn btn-primary" type="submit">Track</button>
+    </form>
+    <p class="text-faint" style="margin-top:10px; font-size:13px;">Try demo codes: <a href="track.html?code=CC-8823401" class="mono" style="text-decoration:underline;">CC-8823401</a>, <a href="track.html?code=CC-8823402" class="mono" style="text-decoration:underline;">CC-8823402</a></p>
+
+    <div id="result-area"></div>
+  </div>
+</section>
+</main>
+<div id="footer-slot"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  CCLayout.mountPublic({base:'.'});
+  const STATUS_LABEL = {booked:'Booked', picked_up:'Picked up', in_transit:'In transit', delivered:'Delivered', cancelled:'Cancelled'};
+  const STATUS_BADGE = {booked:'badge-neutral', picked_up:'badge-orange', in_transit:'badge-orange', delivered:'badge-emerald', cancelled:'badge-danger'};
+
+  function render(code){
+    const area = document.getElementById('result-area');
+    if(!code){ area.innerHTML=''; return; }
+    const s = CC.findShipment(code);
+    if(!s){
+      area.innerHTML = '<div class="card no-result" style="margin-top:28px;"><i data-lucide="package-x" style="width:40px;height:40px;color:var(--ink-faint);margin:0 auto 12px;display:block;"></i><h3>No order found for "'+code+'"</h3><p class="text-faint" style="margin-top:6px;">Double check the tracking code and try again.</p></div>';
+      if(window.lucide) lucide.createIcons();
+      return;
+    }
+    const driver = s.driverId ? CC.DRIVERS.find(d=>d.id===s.driverId) : null;
+    const tl = s.events.map((e,i)=>{
+      const done = e.status !== 'cancelled' ? true : false;
+      const cls = e.status==='cancelled' ? 'cancelled' : (i < s.events.length ? 'done' : '');
+      return '<div class="tl-item '+cls+'"><div class="tl-dot">'+(e.status==='cancelled'?'<i data-lucide="x"></i>':'<i data-lucide="check"></i>')+'</div><div><div class="tl-label">'+e.label+'</div><div class="tl-meta">'+e.town+' · '+new Date(e.occurredAt).toLocaleString()+'</div></div></div>';
+    }).join('');
+    area.innerHTML = (
+      '<div class="track-result">'+
+        '<div class="card card-pad">'+
+          '<div class="flex justify-between items-center" style="margin-bottom:18px;">'+
+            '<div><div class="mono text-faint" style="font-size:12.5px;">'+s.trackingCode+'</div><h2 style="font-size:19px;margin-top:2px;">'+s.pickup+' → '+s.dropoff+'</h2></div>'+
+            '<span class="badge '+STATUS_BADGE[s.status]+'">'+STATUS_LABEL[s.status]+'</span>'+
+          '</div>'+
+          '<div class="timeline">'+tl+'</div>'+
+        '</div>'+
+        '<div>'+
+          '<div class="card card-pad" style="margin-bottom:16px;">'+
+            '<h3 style="font-size:15px; margin-bottom:14px;">Package details</h3>'+
+            '<div class="quote-line" style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:13.5px;"><span class="text-faint">Type</span><span>'+s.packageType+'</span></div>'+
+            '<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:13.5px;"><span class="text-faint">Weight</span><span>'+s.weightKg+' kg</span></div>'+
+            '<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:13.5px;"><span class="text-faint">Speed</span><span>'+s.speed+'</span></div>'+
+            '<div style="display:flex;justify-content:space-between;padding:8px 0;font-size:13.5px;"><span class="text-faint">Price</span><span>KES '+s.price.toLocaleString()+'</span></div>'+
+          '</div>'+
+          (driver ? '<div class="card card-pad"><h3 style="font-size:15px; margin-bottom:14px;">Your driver</h3><div class="flex items-center gap-12"><span class="avatar">'+driver.photo+'</span><div><div style="font-weight:600;font-size:14px;">'+driver.name+'</div><div class="text-faint" style="font-size:12.5px;">'+driver.vehicle+' · ★ '+driver.rating+'</div></div></div><a href="tel:'+driver.phone+'" class="btn btn-outline btn-block" style="margin-top:14px;"><i data-lucide="phone"></i> Call driver</a></div>' : '<div class="card card-pad"><h3 style="font-size:15px;">Driver</h3><p class="text-faint" style="font-size:13.5px;margin-top:6px;">Not yet assigned.</p></div>')+
+        '</div>'+
+      '</div>'
+    );
+    if(window.lucide) lucide.createIcons();
+  }
+
+  const params = new URLSearchParams(location.search);
+  const initial = params.get('code') || '';
+  document.getElementById('track-input').value = initial;
+  render(initial);
+
+  document.getElementById('track-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    const v = document.getElementById('track-input').value.trim();
+    history.replaceState(null,'','track.html'+(v?('?code='+encodeURIComponent(v)):''));
+    render(v);
+  });
+</script>
+</body>
+</html>

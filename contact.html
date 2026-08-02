@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<title>Contact — Champions Courier</title>
+<meta name="description" content="Get in touch with the Champions Courier team for support, business enquiries, or driver applications.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/public.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<div id="nav-slot"></div>
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Contact</span>
+      <h1>We're here to help.</h1>
+      <p>Reach the Champions Courier support team — we typically reply within a few hours.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap grid-2">
+      <form class="card card-pad" data-validate data-success="Message sent — we'll get back to you shortly." data-reset="true" novalidate>
+        <div class="field"><label for="c-name">Full name</label><input class="input" id="c-name" name="name" required><span class="error"><i data-lucide="alert-circle"></i>Please enter your name</span></div>
+        <div class="field"><label for="c-email">Email</label><input class="input" type="email" id="c-email" name="email" required><span class="error"><i data-lucide="alert-circle"></i>Enter a valid email</span></div>
+        <div class="field"><label for="c-subject">Subject</label>
+          <select class="input" id="c-subject" name="subject" required>
+            <option value="">Select a topic</option>
+            <option>General enquiry</option>
+            <option>Booking support</option>
+            <option>Business account</option>
+            <option>Driver application</option>
+            <option>Billing issue</option>
+          </select>
+        </div>
+        <div class="field"><label for="c-message">Message</label><textarea class="input" id="c-message" name="message" required></textarea><span class="error"><i data-lucide="alert-circle"></i>Tell us a bit more</span></div>
+        <button class="btn btn-primary btn-block btn-lg" type="submit">Send message</button>
+      </form>
+      <div>
+        <div class="feature-card" style="margin-bottom:16px;"><div class="ic"><i data-lucide="phone"></i></div><h3>Call us</h3><p class="text-soft">+254 700 552 100 · Mon–Sat, 7am–8pm</p></div>
+        <div class="feature-card" style="margin-bottom:16px;"><div class="ic"><i data-lucide="mail"></i></div><h3>Email us</h3><p class="text-soft">support@championscourier.co.ke</p></div>
+        <div class="feature-card"><div class="ic"><i data-lucide="map-pin"></i></div><h3>Head office</h3><p class="text-soft">Kapsabet Town, Nandi County, Kenya</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="footer-slot"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/app.js"></script>
+<script>CCLayout.mountPublic({base:'.'});</script>
+</body>
+</html>

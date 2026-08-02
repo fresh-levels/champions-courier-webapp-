@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<title>Log In — Champions Courier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/auth.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="auth-body">
+<div class="auth-topbar"><a href="../index.html" class="logo"><span class="logo-mark" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;"><img src="../assets/img/logo-mark.png" alt="Champions Courier" style="width:100%;height:100%;object-fit:contain;"></span>Champions Courier</a></div>
+<div class="auth-wrap">
+  <div class="auth-split">
+    <div class="auth-card">
+      <h1>Welcome back</h1>
+      <p class="sub">Log in to track orders, manage bookings and view your wallet.</p>
+      <div class="field" style="margin-bottom:14px;">
+        <label>Log in as</label>
+        <div class="role-pick" id="role-pick">
+          <div class="role-opt active" data-role="customer"><i data-lucide="user"></i><div style="font-size:13px;font-weight:600;">Customer</div></div>
+          <div class="role-opt" data-role="driver"><i data-lucide="truck"></i><div style="font-size:13px;font-weight:600;">Driver</div></div>
+        </div>
+      </div>
+      <form id="login-form" data-validate novalidate>
+        <div class="field"><label for="l-email">Email</label>
+          <div class="input-group"><i data-lucide="mail"></i><input class="input" type="email" id="l-email" required value="alice.wanjiru@gmail.com"></div>
+          <span class="error"><i data-lucide="alert-circle"></i>Enter a valid email</span>
+        </div>
+        <div class="field">
+          <div class="flex justify-between"><label for="l-pass">Password</label><a href="forgot-password.html" style="font-size:12.5px;color:var(--royal);">Forgot password?</a></div>
+          <div class="input-group"><i data-lucide="lock"></i><input class="input" type="password" id="l-pass" required value="demo1234"><button type="button" class="toggle-visibility" aria-label="Show password"><i data-lucide="eye"></i></button></div>
+          <span class="error"><i data-lucide="alert-circle"></i>Enter your password</span>
+        </div>
+        <label class="checkbox-row" style="margin-bottom:18px;"><input type="checkbox" checked> Keep me signed in</label>
+        <button class="btn btn-primary btn-block btn-lg" type="submit">Log in</button>
+      </form>
+      <p class="auth-foot">Don't have an account? <a href="register.html">Create one</a></p>
+    </div>
+    <div class="auth-illustration">
+      <div style="background:#fff; border-radius:16px; padding:16px 20px; display:inline-block; margin-bottom:22px;"><img src="../assets/img/logo-full.png" alt="Champions Courier" style="width:150px; display:block;"></div>
+      <h2>Delivery you can track, end to end.</h2>
+      <p>Live GPS tracking, verified drivers, and proof of delivery on every order across Nandi County.</p>
+      <div class="stat"><div><b>18.4k</b><span>Parcels / month</span></div><div><b>97.8%</b><span>On-time rate</span></div></div>
+    </div>
+  </div>
+</div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>
+  let role = 'customer';
+  document.querySelectorAll('.role-opt').forEach(el=> el.addEventListener('click', ()=>{ document.querySelectorAll('.role-opt').forEach(o=>o.classList.remove('active')); el.classList.add('active'); role = el.dataset.role; }));
+  document.getElementById('login-form').addEventListener('cc:submitted', function(){
+    const name = role === 'driver' ? 'Kevin Chirchir' : 'Alice Wanjiru';
+    CC.setSession({role, name, email:document.getElementById('l-email').value});
+    setTimeout(()=>{ window.location.href = role === 'driver' ? '../driver/index.html' : '../dashboard/index.html'; }, 550);
+  });
+</script>
+</body>
+</html>

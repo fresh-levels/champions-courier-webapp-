@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<title>Invoices — Champions Courier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+<div id="sidebar-slot"></div>
+<div class="app-main">
+<div id="topbar-slot"></div>
+<main class="app-content">
+  <div class="page-head"><div><h1>Invoices</h1><p>Download receipts for your deliveries.</p></div></div>
+  <div class="card">
+    <div class="table-wrap">
+      <table class="data-table" id="inv-table">
+        <thead><tr><th>Invoice #</th><th>Order</th><th>Date</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+</div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>
+  CCLayout.mountShell('customer','invoices');
+  const orders = CC.allShipments().filter(s=>s.customerId==='CUS-2201');
+  document.querySelector('#inv-table tbody').innerHTML = orders.map((o,i)=>
+    '<tr><td class="mono">INV-'+(30000+i)+'</td><td class="mono">'+o.trackingCode+'</td><td>'+new Date(o.createdAt).toLocaleDateString()+'</td><td>KES '+o.price.toLocaleString()+'</td><td><span class="badge '+(o.status==='cancelled'?'badge-danger':'badge-emerald')+'">'+(o.status==='cancelled'?'Refunded':'Paid')+'</span></td><td><button class="btn btn-outline btn-sm" onclick="CCApp.toast(\'Invoice downloaded (demo)\',\'success\')"><i data-lucide="download"></i> PDF</button></td></tr>'
+  ).join('');
+  if(window.lucide) lucide.createIcons();
+</script>
+</body>
+</html>

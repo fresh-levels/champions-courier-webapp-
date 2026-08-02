@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<title>Wallet & Payments — Champions Courier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  .wallet-hero{background:linear-gradient(135deg,var(--royal),var(--royal-deep)); color:#fff; border-radius:var(--radius-lg); padding:28px; margin-bottom:24px; display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px;}
+  .wallet-hero .bal{font-family:var(--display); font-size:34px; font-weight:700;}
+  .pm-card{border:1.5px solid var(--line); border-radius:14px; padding:16px; display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;}
+</style>
+</head>
+<body>
+<div id="sidebar-slot"></div>
+<div class="app-main">
+<div id="topbar-slot"></div>
+<main class="app-content">
+  <div class="page-head"><div><h1>Wallet &amp; Payments</h1><p>Manage your balance and payment methods.</p></div></div>
+
+  <div class="wallet-hero">
+    <div><div style="font-size:13px;opacity:.75;">Available balance</div><div class="bal">KES 2,450.00</div></div>
+    <div class="flex gap-12"><button class="btn btn-dark" data-open-modal="#topup-modal"><i data-lucide="plus"></i> Top up</button><button class="btn btn-ghost" data-open-modal="#withdraw-modal"><i data-lucide="arrow-down-to-line"></i> Withdraw</button></div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:1.3fr .9fr; gap:20px;">
+    <div class="card card-pad">
+      <h3 style="font-size:16px; margin-bottom:16px;">Transaction history</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Date</th><th>Description</th><th>Type</th><th>Amount</th></tr></thead>
+          <tbody>
+            <tr><td>Aug 1, 2026</td><td>Delivery CC-8823404</td><td><span class="badge badge-danger">Debit</span></td><td>- KES 600</td></tr>
+            <tr><td>Jul 30, 2026</td><td>Wallet top-up (M-Pesa)</td><td><span class="badge badge-emerald">Credit</span></td><td>+ KES 2,000</td></tr>
+            <tr><td>Jul 28, 2026</td><td>Delivery CC-8823401</td><td><span class="badge badge-danger">Debit</span></td><td>- KES 350</td></tr>
+            <tr><td>Jul 22, 2026</td><td>Refund — cancelled order</td><td><span class="badge badge-emerald">Credit</span></td><td>+ KES 300</td></tr>
+            <tr><td>Jul 18, 2026</td><td>Wallet top-up (Card)</td><td><span class="badge badge-emerald">Credit</span></td><td>+ KES 1,500</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card card-pad">
+      <h3 style="font-size:16px; margin-bottom:16px;">Payment methods</h3>
+      <div class="pm-card"><div class="flex items-center gap-12"><i data-lucide="smartphone"></i><div><div style="font-weight:600;font-size:13.5px;">M-Pesa</div><div class="text-faint" style="font-size:12px;">+254 722 448 190</div></div></div><span class="badge badge-emerald">Default</span></div>
+      <div class="pm-card"><div class="flex items-center gap-12"><i data-lucide="credit-card"></i><div><div style="font-weight:600;font-size:13.5px;">Visa •••• 4471</div><div class="text-faint" style="font-size:12px;">Expires 09/28</div></div></div><button class="btn btn-outline btn-sm">Remove</button></div>
+      <button class="btn btn-outline btn-block" style="margin-top:6px;" data-open-modal="#addcard-modal"><i data-lucide="plus"></i> Add payment method</button>
+    </div>
+  </div>
+</main>
+</div>
+
+<div class="overlay"></div>
+<div class="modal" id="topup-modal">
+  <div class="modal-head"><h3 style="font-size:16px;">Top up wallet</h3><button class="modal-close" data-close-modal><i data-lucide="x"></i></button></div>
+  <div class="modal-body"><form data-validate data-success="Wallet topped up successfully" data-reset="true" novalidate>
+    <div class="field"><label>Amount (KES)</label><input class="input" type="number" min="50" required></div>
+    <div class="field"><label>Method</label><select class="input"><option>M-Pesa</option><option>Visa •••• 4471</option></select></div>
+    <button class="btn btn-primary btn-block" type="submit">Top up</button>
+  </form></div>
+</div>
+<div class="modal" id="withdraw-modal">
+  <div class="modal-head"><h3 style="font-size:16px;">Withdraw funds</h3><button class="modal-close" data-close-modal><i data-lucide="x"></i></button></div>
+  <div class="modal-body"><form data-validate data-success="Withdrawal requested" data-reset="true" novalidate>
+    <div class="field"><label>Amount (KES)</label><input class="input" type="number" min="50" max="2450" required></div>
+    <div class="field"><label>Send to</label><select class="input"><option>M-Pesa — +254 722 448 190</option></select></div>
+    <button class="btn btn-primary btn-block" type="submit">Withdraw</button>
+  </form></div>
+</div>
+<div class="modal" id="addcard-modal">
+  <div class="modal-head"><h3 style="font-size:16px;">Add card</h3><button class="modal-close" data-close-modal><i data-lucide="x"></i></button></div>
+  <div class="modal-body"><form data-validate data-success="Card added" data-reset="true" novalidate>
+    <div class="field"><label>Card number</label><input class="input" placeholder="4242 4242 4242 4242" required></div>
+    <div class="row-2" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div class="field"><label>Expiry</label><input class="input" placeholder="MM/YY" required></div>
+      <div class="field"><label>CVC</label><input class="input" placeholder="123" required></div>
+    </div>
+    <button class="btn btn-primary btn-block" type="submit">Save card</button>
+  </form></div>
+</div>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>CCLayout.mountShell('customer','wallet');</script>
+</body>
+</html>

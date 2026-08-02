@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<title>Payments — Champions Courier Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+<div id="sidebar-slot"></div>
+<div class="app-main">
+<div id="topbar-slot"></div>
+<main class="app-content">
+  <div class="page-head"><div><h1>Payments</h1><p>Revenue, payouts and transaction records.</p></div></div>
+  <div class="stat-grid">
+    <div class="stat-card"><div class="lbl">Revenue this month</div><div class="val">KES 6.2M</div></div>
+    <div class="stat-card"><div class="lbl">Driver payouts due</div><div class="val">KES 840K</div></div>
+    <div class="stat-card"><div class="lbl">Refunds issued</div><div class="val">KES 22,300</div></div>
+    <div class="stat-card"><div class="lbl">Failed transactions</div><div class="val">14</div></div>
+  </div>
+  <div class="card">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Transaction</th><th>Order</th><th>Type</th><th>Method</th><th>Amount</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">TXN-50231</td><td class="mono">CC-8823401</td><td>Payment</td><td>M-Pesa</td><td>KES 350</td><td><span class="badge badge-emerald">Success</span></td></tr>
+          <tr><td class="mono">TXN-50230</td><td class="mono">CC-8823402</td><td>Payment</td><td>Card</td><td>KES 1,200</td><td><span class="badge badge-emerald">Success</span></td></tr>
+          <tr><td class="mono">TXN-50229</td><td>Driver payout — Mercy C.</td><td>Payout</td><td>M-Pesa</td><td>KES 6,200</td><td><span class="badge badge-emerald">Success</span></td></tr>
+          <tr><td class="mono">TXN-50228</td><td class="mono">CC-8823406</td><td>Refund</td><td>M-Pesa</td><td>KES 300</td><td><span class="badge badge-amber">Pending</span></td></tr>
+          <tr><td class="mono">TXN-50227</td><td class="mono">CC-8823404</td><td>Payment</td><td>Wallet</td><td>KES 600</td><td><span class="badge badge-emerald">Success</span></td></tr>
+          <tr><td class="mono">TXN-50226</td><td class="mono">CC-8823390</td><td>Payment</td><td>Card</td><td>KES 480</td><td><span class="badge badge-danger">Failed</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+</div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>CCLayout.mountShell('admin','payments');</script>
+</body>
+</html>

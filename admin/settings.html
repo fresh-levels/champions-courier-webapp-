@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<title>Settings — Champions Courier Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+<div id="sidebar-slot"></div>
+<div class="app-main">
+<div id="topbar-slot"></div>
+<main class="app-content">
+  <div class="page-head"><div><h1>Settings</h1><p>Platform configuration and role management.</p></div></div>
+  <div class="tabs" style="margin-bottom:20px;">
+    <div class="tab active" data-tab="general">General</div>
+    <div class="tab" data-tab="roles">Role management</div>
+    <div class="tab" data-tab="audit">Audit logs</div>
+  </div>
+
+  <div class="tab-panel" data-panel="general">
+    <div class="card card-pad" style="max-width:640px;">
+      <h3 style="font-size:15px;margin-bottom:16px;">Platform settings</h3>
+      <div class="field"><label>Platform name</label><input class="input" value="Champions Courier"></div>
+      <div class="field"><label>Base fare (KES)</label><input class="input" type="number" value="150"></div>
+      <div class="field"><label>Per-km rate (KES)</label><input class="input" type="number" value="22"></div>
+      <button class="btn btn-primary">Save settings</button>
+    </div>
+  </div>
+  <div class="tab-panel hidden" data-panel="roles">
+    <div class="card">
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>User</th><th>Role</th><th>Access</th></tr></thead><tbody>
+        <tr><td>Admin User</td><td><span class="badge badge-royal">Super Admin</span></td><td>Full access</td></tr>
+        <tr><td>Grace Mutai</td><td><span class="badge badge-orange">Operations</span></td><td>Orders, Drivers</td></tr>
+        <tr><td>Peter Kones</td><td><span class="badge badge-neutral">Support</span></td><td>Tickets, Customers (read-only)</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+  <div class="tab-panel hidden" data-panel="audit">
+    <div class="card card-pad">
+      <div style="font-size:13.5px; color:var(--ink-soft); padding:10px 0; border-bottom:1px solid var(--line-soft);">Admin User updated pricing rules — 2 hrs ago</div>
+      <div style="font-size:13.5px; color:var(--ink-soft); padding:10px 0; border-bottom:1px solid var(--line-soft);">Grace Mutai reassigned order CC-8823407 — 5 hrs ago</div>
+      <div style="font-size:13.5px; color:var(--ink-soft); padding:10px 0;">Admin User added driver Mercy Chebet — yesterday</div>
+    </div>
+  </div>
+</main>
+</div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>
+  CCLayout.mountShell('admin','settings');
+  document.querySelectorAll('.tab').forEach(t=> t.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active')); t.classList.add('active');
+    document.querySelectorAll('.tab-panel').forEach(p=> p.classList.toggle('hidden', p.dataset.panel !== t.dataset.tab));
+  }));
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<title>Orders — Champions Courier Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>.filter-bar{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;} .filter-bar select, .filter-bar input{padding:9px 14px; border-radius:10px; border:1px solid var(--line); background:var(--white); font-size:13.5px;}</style>
+</head>
+<body>
+<div id="sidebar-slot"></div>
+<div class="app-main">
+<div id="topbar-slot"></div>
+<main class="app-content">
+  <div class="page-head"><div><h1>Orders</h1><p>All orders across the platform.</p></div></div>
+  <div class="filter-bar">
+    <input type="text" id="f-search" placeholder="Search tracking code...">
+    <select id="f-status"><option value="">All statuses</option><option value="booked">Booked</option><option value="picked_up">Picked up</option><option value="in_transit">In transit</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select>
+  </div>
+  <div class="card">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Tracking code</th><th>Customer</th><th>Route</th><th>Driver</th><th>Status</th><th>Price</th></tr></thead>
+        <tbody id="orders-body"></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="pagination" id="pagination"></div>
+</main>
+</div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>
+  CCLayout.mountShell('admin','orders');
+  const STATUS_LABEL = {booked:'Booked', picked_up:'Picked up', in_transit:'In transit', delivered:'Delivered', cancelled:'Cancelled'};
+  const STATUS_BADGE = {booked:'badge-neutral', picked_up:'badge-orange', in_transit:'badge-orange', delivered:'badge-emerald', cancelled:'badge-danger'};
+  let page = 1; const perPage = 6;
+  function getOrders(){
+    let list = CC.allShipments();
+    const q = document.getElementById('f-search').value.trim().toLowerCase();
+    if(q) list = list.filter(o=>o.trackingCode.toLowerCase().includes(q));
+    const status = document.getElementById('f-status').value;
+    if(status) list = list.filter(o=>o.status===status);
+    return list;
+  }
+  function render(){
+    const all = getOrders();
+    const totalPages = Math.max(1, Math.ceil(all.length/perPage));
+    page = Math.min(page, totalPages);
+    const slice = all.slice((page-1)*perPage, page*perPage);
+    document.getElementById('orders-body').innerHTML = slice.map(o=>{
+      const cust = CC.CUSTOMERS.find(c=>c.id===o.customerId) || {name:'—'};
+      const drv = o.driverId ? CC.DRIVERS.find(d=>d.id===o.driverId) : null;
+      return '<tr><td class="mono">'+o.trackingCode+'</td><td>'+cust.name+'</td><td>'+o.pickup+' → '+o.dropoff+'</td><td>'+(drv?drv.name:'<span class="text-faint">Unassigned</span>')+'</td><td><span class="badge '+STATUS_BADGE[o.status]+'">'+STATUS_LABEL[o.status]+'</span></td><td>KES '+o.price.toLocaleString()+'</td></tr>';
+    }).join('') || '<tr><td colspan="6"><div class="empty-state"><i data-lucide="inbox"></i><h4>No orders match this filter</h4></div></td></tr>';
+    let pag = ''; for(let i=1;i<=totalPages;i++) pag += '<button class="'+(i===page?'active':'')+'" data-page="'+i+'">'+i+'</button>';
+    document.getElementById('pagination').innerHTML = pag;
+    document.querySelectorAll('#pagination button').forEach(b=> b.addEventListener('click', ()=>{ page = +b.dataset.page; render(); }));
+    if(window.lucide) lucide.createIcons();
+  }
+  document.getElementById('f-search').addEventListener('input', ()=>{ page=1; render(); });
+  document.getElementById('f-status').addEventListener('change', ()=>{ page=1; render(); });
+  render();
+</script>
+</body>
+</html>

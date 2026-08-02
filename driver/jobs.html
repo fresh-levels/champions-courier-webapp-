@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<title>Today's Jobs — Champions Courier Driver</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  .job-card{border:1px solid var(--line); border-radius:var(--radius); padding:20px; margin-bottom:16px; background:var(--white);}
+  .job-top{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:14px;}
+  .job-route{display:flex; align-items:center; gap:10px; font-weight:600; font-size:15.5px;}
+  .job-route i{color:var(--ink-faint); width:16px; height:16px;}
+  .job-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:16px;}
+  .job-grid .item .lbl{font-size:11px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.04em; margin-bottom:3px;}
+  .job-grid .item .v{font-size:13.5px; font-weight:600;}
+  .job-actions{display:flex; gap:10px; flex-wrap:wrap;}
+  @media(max-width:760px){ .job-grid{grid-template-columns:1fr 1fr;} }
+</style>
+</head>
+<body>
+<div id="sidebar-slot"></div>
+<div class="app-main">
+<div id="topbar-slot"></div>
+<main class="app-content">
+  <div class="page-head"><div><h1>Today's Jobs</h1><p>Manage your assigned deliveries.</p></div><span class="badge badge-royal" id="job-count">3 jobs</span></div>
+  <div id="jobs-list"></div>
+</main>
+</div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>
+  CCLayout.mountShell('driver','jobs');
+  const STATUS_LABEL = {booked:'Awaiting pickup', picked_up:'Picked up', in_transit:'In transit', delivered:'Delivered'};
+  const STATUS_BADGE = {booked:'badge-neutral', picked_up:'badge-orange', in_transit:'badge-royal', delivered:'badge-emerald'};
+
+  function distText(j){ return CC.distanceBetween(j.pickup, j.dropoff) + ' km'; }
+
+  function render(){
+    const jobs = CC.allShipments().filter(j=>j.driverId==='DRV-101' && j.status!=='cancelled');
+    document.getElementById('job-count').textContent = jobs.filter(j=>j.status!=='delivered').length + ' jobs';
+    document.getElementById('jobs-list').innerHTML = jobs.map(j=>{
+      const customer = CC.CUSTOMERS.find(c=>c.id===j.customerId) || {name:'Customer', phone:'+254700000000'};
+      const nextAction = j.status==='booked' ? '<button class="btn btn-primary btn-sm" data-action="pickup" data-code="'+j.trackingCode+'"><i data-lucide="package-check"></i> Mark picked up</button>'
+        : (j.status!=='delivered' ? '<a href="job-detail.html?code='+j.trackingCode+'" class="btn btn-primary btn-sm"><i data-lucide="camera"></i> Complete delivery</a>' : '<span class="badge badge-emerald">Delivered</span>');
+      return (
+      '<div class="job-card" id="job-'+j.trackingCode+'">'+
+        '<div class="job-top"><div><div class="mono text-faint" style="font-size:12px;">'+j.trackingCode+'</div><div class="job-route" style="margin-top:4px;"><span>'+j.pickup+'</span><i data-lucide="arrow-right"></i><span>'+j.dropoff+'</span></div></div><span class="badge '+STATUS_BADGE[j.status]+'">'+STATUS_LABEL[j.status]+'</span></div>'+
+        '<div class="job-grid">'+
+          '<div class="item"><div class="lbl">Customer</div><div class="v">'+customer.name+'</div></div>'+
+          '<div class="item"><div class="lbl">Package</div><div class="v">'+j.packageType+'</div></div>'+
+          '<div class="item"><div class="lbl">Weight</div><div class="v">'+j.weightKg+' kg</div></div>'+
+          '<div class="item"><div class="lbl">Distance</div><div class="v">'+distText(j)+'</div></div>'+
+          '<div class="item"><div class="lbl">Est. earnings</div><div class="v">KES '+Math.round(j.price*0.7)+'</div></div>'+
+          '<div class="item"><div class="lbl">Deadline</div><div class="v">'+j.deadline+'</div></div>'+
+          '<div class="item" style="grid-column:span 2;"><div class="lbl">Delivery notes</div><div class="v">'+(j.notes||'—')+'</div></div>'+
+        '</div>'+
+        '<div class="job-actions">'+
+          '<a href="job-detail.html?code='+j.trackingCode+'" class="btn btn-outline btn-sm"><i data-lucide="navigation"></i> Navigate</a>'+
+          '<a href="tel:'+customer.phone+'" class="btn btn-outline btn-sm"><i data-lucide="phone"></i> Call customer</a>'+
+          nextAction+
+        '</div>'+
+      '</div>'
+      );
+    }).join('') || '<div class="empty-state"><i data-lucide="check-circle-2"></i><h4>No jobs assigned today</h4><p>Toggle online in your dashboard to receive new jobs.</p></div>';
+    if(window.lucide) lucide.createIcons();
+    document.querySelectorAll('[data-action="pickup"]').forEach(btn=>{
+      btn.addEventListener('click', function(){
+        const code = this.dataset.code;
+        const st = JSON.parse(localStorage.getItem('cc_state_v1')||'{}');
+        st.jobStatus = st.jobStatus || {}; st.jobStatus[code] = 'picked_up';
+        localStorage.setItem('cc_state_v1', JSON.stringify(st));
+        CCApp.toast(code + ' marked as picked up', 'success');
+        // patch in-memory for this render pass
+        const target = CC.allShipments().find(s=>s.trackingCode===code);
+        if(target) target.status = 'picked_up';
+        render();
+      });
+    });
+  }
+
+  // apply any locally-persisted status overrides from POD flow / pickup actions
+  (function applyOverrides(){
+    const st = JSON.parse(localStorage.getItem('cc_state_v1')||'{}');
+    if(st.jobStatus){
+      const orig = CC.allShipments;
+      CC.allShipments = function(){ return orig().map(s=> st.jobStatus[s.trackingCode] ? Object.assign({}, s, {status: st.jobStatus[s.trackingCode]}) : s); };
+    }
+  })();
+  render();
+</script>
+</body>
+</html>
